@@ -1,101 +1,98 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مدرسه یاور - فال حافظ یلدا ۱۴۰۵</title>
-  <style>
-    * { box-sizing: border-box; font-family: Tahoma, 'Segoe UI', sans-serif; }
-    body {
-      margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: center;
-      background: #12041e url('yalda.webp') no-repeat center center fixed;
-      background-size: cover; color: #fff; padding: 20px; position: relative;
-    }
-    body::before {
-      content: ""; position: absolute; top:0; left:0; right:0; bottom:0;
-      background: rgba(10, 2, 20, 0.65); z-index: 1;
-    }
-    .card {
-      position: relative; z-index: 2;
-      background: rgba(25, 8, 40, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 215, 0, 0.4); border-radius: 24px;
-      padding: 30px; max-width: 490px; width: 100%; text-align: center;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.7);
-    }
-    .cover-img {
-      width: 125px; height: 125px; border-radius: 50%; object-fit: cover;
-      border: 3px solid #ffd700; margin: 0 auto 15px; display: block;
-      box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
-    }
-    .school-title { color: #f9d976; font-size: 1.1rem; margin: 0; font-weight: normal; }
-    h1 { color: #ffd700; margin: 8px 0; font-size: 1.6rem; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
-    p.intro { color: #f0e6d2; font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px; }
-    .btn {
-      background: linear-gradient(45deg, #d4af37, #f6e27a); color: #2e1700;
-      border: none; padding: 13px 32px; font-size: 1.05rem; font-weight: bold;
-      border-radius: 30px; cursor: pointer; transition: 0.3s;
-      box-shadow: 0 5px 20px rgba(212,175,55,0.45);
-    }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(212,175,55,0.7); }
-    .result-box {
-      margin-top: 25px; padding: 22px; background: rgba(0, 0, 0, 0.5);
-      border-radius: 16px; border-right: 5px solid #ffd700; display: none; text-align: right;
-      animation: fadeIn 0.6s ease;
-    }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .verse { color: #fff; font-size: 1.1rem; line-height: 2.1; margin-bottom: 15px; white-space: pre-line; text-align: center; font-weight: 500; text-shadow: 0 2px 4px rgba(0,0,0,0.6); }
-    .inte { color: #ffe8a1; font-size: 0.92rem; line-height: 1.8; border-top: 1px dashed rgba(255,215,0,0.3); padding-top: 12px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدرسه یاور - فال حافظ یلدا ۱۴۰۵</title>
+    <style>
+        * { box-sizing: border-box; font-family: Tahoma, 'Segoe UI', sans-serif; }
+        body {
+            margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            background: #12041e url('yalda.jpg') no-repeat center center fixed;
+            background-size: cover; color: #fff; padding: 20px; position: relative;
+        }
+        body::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 5, 25, 0.65); z-index: 1;
+        }
+        .container {
+            position: relative; z-index: 2; background: rgba(35, 12, 48, 0.85);
+            padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 100%; max-width: 500px; text-align: center;
+            border: 2px solid rgba(212, 175, 55, 0.4);
+        }
+        /* استایل دایره‌ای عکس مدیر */
+        .manager-img {
+            width: 90px; height: 90px; border-radius: 50%;
+            object-fit: cover; border: 3px solid #d4af37;
+            margin: 0 auto 15px auto; display: block;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        h1 { font-size: 1.4rem; color: #f3e5ab; margin-bottom: 20px; }
+        .btn {
+            background: linear-gradient(135deg, #d4af37, #aa771c); color: #fff;
+            border: none; padding: 12px 30px; font-size: 1rem; border-radius: 30px;
+            cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(212,175,55,0.4);
+            transition: 0.3s; margin-top: 10px;
+        }
+        .btn:hover { transform: scale(1.05); background: linear-gradient(135deg, #e5c158, #bd8522); }
+        .result-box {
+            margin-top: 25px; padding: 20px; background: rgba(20, 5, 30, 0.9);
+            border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.3);
+            display: none; text-align: right;
+        }
+        .poem { font-size: 1.1rem; line-height: 1.8; color: #fff8dc; margin-bottom: 12px; white-space: pre-line; }
+        .meaning { font-size: 0.95rem; line-height: 1.6; color: #ddd; border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 10px; }
+    </style>
 </head>
 <body>
-  <div class="card">
-    <!-- عکس مدیر مدرسه -->
-    <img src="modir.jpg" alt="مدیر محترم مدرسه یاور" class="cover-img">
-    <div class="school-title">مدرسه یاور</div>
-    <h1>فال حافظ یلدا ۱۴۰۵</h1>
-    <p class="intro">نیت کنید و دل به کلام لسان‌الغیب بسپارید...</p>
-    <button class="btn" onclick="takeFal()">گرفتن فال حافظ 🍉</button>
-    
-    <div id="result" class="result-box">
-      <div class="verse" id="falVerse"></div>
-      <div class="inte" id="falInte"></div>
+
+    <div class="container">
+        <!-- عکس دایره‌ای مدیر -->
+        <img src="modir.jpg" alt="مدیر مدرسه" class="manager-img">
+        
+        <h1>مدرسه یاور - فال حافظ یلدا ۱۴۰۵</h1>
+        <p style="font-size: 0.9rem; color: #ccc;">نیت کنید و روی دکمه زیر کلیک نمایید:</p>
+        
+        <button class="btn" onclick="getFortune()">گرفتن فال حافظ</button>
+        
+        <div id="result" class="result-box">
+            <div id="poemText" class="poem"></div>
+            <div id="meaningText" class="meaning"></div>
+        </div>
     </div>
-  </div>
 
-  <script>
-    const fortunes = [
-      {
-        verse: "یوسف گمگشته بازآید به کنعان غم مخور\nکلبه احزان شود روزی گلستان غم مخور",
-        inte: "تعبیر فال: نیت شما رو به روشنایی و گشایش است. اندوه را کنار بگذارید؛ روزهای سختی سپری خواهد شد و به خواسته و آرامشی که در انتظارش هستید می‌رسید."
-      },
-      {
-        verse: "سحر با معجزه پهلو زد این طالع که می‌بینم\nکه مهر چرخ با ما بر سر مهر است و پیمان است",
-        inte: "تعبیر فال: بخت و اقبال با شما همراه است. برای تصمیمی که در سر دارید با توکل و امید گام بردارید که شرایط به سود شما تغییر خواهد کرد."
-      },
-      {
-        verse: "صبر و ظفر هر دو دوستان قدیمند\nبر اثر صبر نوبت ظفر آید",
-        inte: "تعبیر فال: کلید کامیابی در این کار صبر است. از عجله بپرهیزید؛ گذر زمان و پشتکار، بهترین و شیرین‌ترین نتیجه را به همراه خواهد داشت."
-      },
-      {
-        verse: "در بیابان گر به شوق کعبه خواهی زد قدم\nسرزنش‌ها گر کند خار مغیلان غم مخور",
-        inte: "تعبیر فال: هدفی ارزشمند در سر دارید. در این مسیر به موانع و صحبت‌های دلسردکننده اعتنا نکنید و با اراده به راهتان ادامه دهید."
-      },
-      {
-        verse: "رسید مژده که ایام غم نخواهد ماند\nچنان نماند و چنین نیز هم نخواهد ماند",
-        inte: "تعبیر فال: نگرانی‌ها موقتی هستند. افق‌های روشن، خوشی و خبرهای مسرت‌بخش در پیش دارید."
-      },
-      {
-        verse: "دوش وقت سحر از غصه نجاتم دادند\nواندر آن ظلمت شب آب حیاتم دادند",
-        inte: "تعبیر فال: گره‌ای که در کارتان افتاده با عنایت خداوند باز می‌شود. دلی شاد و خاطری آسوده نصیبتان خواهد شد."
-      }
-    ];
+    <script>
+        const fortunes = [
+            {
+                poem: "دیشب طرب تو بود و من و نالهٔ سرود\s\nجای تو خالی است که تدبیر من چه بود\s\nای صبا نکهتی از خاک ره یار بیار\s\nببر اندوه دل و مژدهٔ دلدار بیار",
+                meaning: "تعبیر: روزگارتان روشن و پر از برکت خواهد شد. دوری‌ها به پایان می‌رسد و خبری خوش از کسی که دوستش دارید دلتان را شاد می‌کند. با امید به آینده گام بردارید."
+            },
+            {
+                poem: "ساقی بیا که یار ز راه فراق رفت\s\nآن شوخِ تندخو ز سر اتفاق رفت\s\nما را به آرزوی وصال تو زنده داشت\s\nوان دم که تیرِ غمزده در اشتیاق رفت",
+                meaning: "تعبیر: صبر و شکیبایی پیشه کنید؛ سختی‌ها موقتی است و به زودی گشایشی بزرگ در کارهای شما پدیدار خواهد شد که به هدف دلخواه می‌رسید."
+            },
+            {
+                poem: "هر آن کس که در این حلقه نیست زنده به عشق\s\nبر او نمرده به فتوای من نماز کنید\s\nمیان عاشق و معشوق فرق بسیار است\s\nچو یار گفت فلان، دلبرانه‌تر ناز کنید",
+                meaning: "تعبیر: با محبت و دلی پاک به استقبال آینده بروید. نیت شما خیر است و اگر با پشتکار ادامه دهید، به موفقیت دست خواهید یافت."
+            },
+            {
+                poem: "صبا به لطفت بگو آن غزال رعنا را\s\nکه سر به کوه و بیابان تو داده‌ای ما را\s\nشکسته شد دل من، به بوی زلف سیاه\s\nخدا در این شب یلدا دهد مراد شما را",
+                meaning: "تعبیر: شب یلدا و روزهای خوشی در راه است. دعایتان مستجاب می‌شود و به آرزوی قلبی خود خواهید رسید."
+            }
+        ];
 
-    function takeFal() {
-      const random = fortunes[Math.floor(Math.random() * fortunes.length)];
-      document.getElementById('falVerse').innerText = random.verse;
-      document.getElementById('falInte').innerText = random.inte;
-      document.getElementById('result').style.display = 'block';
-    }
-  </script>
+        function getFortune() {
+            const randomIndex = Math.floor(Math.random() * fortunes.length);
+            const selected = fortunes[randomIndex];
+            
+            document.getElementById('poemText').innerText = selected.poem;
+            document.getElementById('meaningText').innerText = selected.meaning;
+            
+            const resultBox = document.getElementById('result');
+            resultBox.style.display = 'block';
+        }
+    </script>
 </body>
 </html>
