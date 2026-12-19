@@ -24,7 +24,7 @@
       position: relative;
     }
 
-    /* لایه ستاره‌های درخشان اسامی فرشته‌های مدرسه */
+    /* لایه ستاره‌های درخشان اسامی بچه‌ها در دو طرف */
     #stars-container {
       position: fixed;
       top: 0;
@@ -38,11 +38,11 @@
     .star-name {
       position: absolute;
       color: #fff7d6;
-      font-size: 13px;
-      font-weight: 500;
-      text-shadow: 0 0 8px rgba(255, 235, 150, 0.9), 0 0 16px rgba(244, 217, 138, 0.7);
+      font-size: 13.5px;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(255, 235, 150, 0.95), 0 0 20px rgba(244, 217, 138, 0.8);
       opacity: 0.2;
-      animation: twinkleAndFloat 5s infinite ease-in-out;
+      animation: twinkleAndFloat 4.8s infinite ease-in-out;
       user-select: none;
       white-space: nowrap;
     }
@@ -53,9 +53,9 @@
         text-shadow: 0 0 4px rgba(255, 235, 150, 0.4);
       }
       50% {
-        opacity: 0.95;
+        opacity: 1;
         transform: scale(1.15) translateY(-6px);
-        text-shadow: 0 0 14px rgba(255, 240, 180, 1), 0 0 25px rgba(244, 217, 138, 0.9);
+        text-shadow: 0 0 16px rgba(255, 240, 180, 1), 0 0 26px rgba(244, 217, 138, 0.95);
       }
     }
 
@@ -63,7 +63,7 @@
     .card {
       position: relative;
       z-index: 10;
-      background: rgba(30, 15, 45, 0.9);
+      background: rgba(30, 15, 45, 0.92);
       border: 2px solid rgba(244, 217, 138, 0.45);
       border-radius: 24px;
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
@@ -162,31 +162,34 @@
     .share-buttons {
       display: flex;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .share-btn {
       text-decoration: none;
       color: #fff;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: bold;
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 20px;
       transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      cursor: pointer;
     }
     .share-btn:hover {
       transform: scale(1.05);
       opacity: 0.9;
     }
+    /* رنگ دکمه شاد: فیروزه‌ای اختصاصی شاد */
+    .btn-shad { background: linear-gradient(135deg, #00b4d8, #0077b6); box-shadow: 0 0 10px rgba(0,180,216,0.5); }
     .btn-eitaa { background-color: #e56717; }
     .btn-bale { background-color: #249e6b; }
     .btn-rubika { background-color: #7b2cbf; }
     .btn-whatsapp { background-color: #25d366; }
 
-    /* دکمه پخش و توقف موزیک ملایم */
+    /* دکمه موزیک */
     .music-toggle {
       position: fixed;
       top: 18px;
@@ -218,11 +221,10 @@
 </head>
 <body onclick="tryAutoPlayMusic()">
 
-  <!-- دکمه کنترل موسیقی ملایم یلدایی -->
   <button class="music-toggle" id="musicBtn" onclick="toggleMusic(event)" title="پخش / توقف موسیقی">🎵</button>
   <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
 
-  <!-- ستاره‌های درخشان اسامی بچه‌ها در پس‌زمینه -->
+  <!-- ستاره‌های درخشان اسامی بچه‌ها -->
   <div id="stars-container"></div>
 
   <div class="card">
@@ -241,10 +243,11 @@
       </div>
     </div>
 
-    <!-- دکمه‌های اشتراک‌گذاری -->
+    <!-- دکمه‌های اشتراک‌گذاری با اولویت شاد (گروه والدین) -->
     <div class="share-section">
       <div class="share-title">ارسال این حال خوب و فال یلدایی برای دیگران:</div>
       <div class="share-buttons">
+        <a id="shareShad" onclick="shareToShad(event)" class="share-btn btn-shad">گروه والدین (شاد) 🌟</a>
         <a id="shareEitaa" target="_blank" class="share-btn btn-eitaa">ایتا</a>
         <a id="shareBale" target="_blank" class="share-btn btn-bale">بله</a>
         <a id="shareRubika" target="_blank" class="share-btn btn-rubika">روبیکا</a>
@@ -254,7 +257,7 @@
   </div>
 
   <script>
-    /* اسامی ۳۴ فرشتهٔ مدرسه یاور */
+    /* ۳۴ فرشتهٔ مدرسه یاور */
     const childrenNames = [
       "آراد ✨", "ماجد ✨", "پوریا ✨", "مهراد ✨", "ماهان ✨", 
       "سامیار ✨", "رادین ✨", "کیانوش ✨", "امیررضا ✨", "امیرحسین ✨", 
@@ -265,23 +268,42 @@
       "میلاد ✨", "عباس ✨", "الیاس ✨", "مبین ✨"
     ];
 
-    /* ایجاد ستاره‌های چشمک‌زن اسامی در آسمان صفحه */
+    /* پخش دقیق اسامی فقط در دو طرف راست و چپ کادر */
     const starsContainer = document.getElementById('stars-container');
     function createNameStars() {
       starsContainer.innerHTML = '';
-      childrenNames.forEach((name) => {
+      
+      const isMobile = window.innerWidth < 900;
+
+      childrenNames.forEach((name, index) => {
         const star = document.createElement('div');
         star.className = 'star-name';
         star.innerText = name;
         
-        // پخش تصادفی در پهنا و ارتفاع صفحه
-        const top = 3 + Math.random() * 90;
-        const left = 3 + Math.random() * 88;
-        const delay = Math.random() * 6;
-        const duration = 3.5 + Math.random() * 3.5;
+        let leftPercent;
+        if (!isMobile) {
+          // در کامپیوتر: نیمی در حاشیه سمت راست (۷۲٪ تا ۹۵٪) و نیمی در حاشیه چپ (۲٪ تا ۲۴٪)
+          if (index % 2 === 0) {
+            leftPercent = 72 + Math.random() * 22; // ستون سمت راست
+          } else {
+            leftPercent = 2 + Math.random() * 21;  // ستون سمت چپ
+          }
+        } else {
+          // در موبایل: در حاشیه‌های باریک چپ و راست یا بخش بالا/پایین
+          if (index % 2 === 0) {
+            leftPercent = 75 + Math.random() * 18;
+          } else {
+            leftPercent = 2 + Math.random() * 18;
+          }
+        }
 
-        star.style.top = top + 'vh';
-        star.style.left = left + 'vw';
+        // توزیع متناسب در ارتفاع صفحه از بالا تا پایین
+        const topPercent = 4 + (index / childrenNames.length) * 88 + (Math.random() * 4 - 2);
+        const delay = Math.random() * 5;
+        const duration = 3.5 + Math.random() * 3;
+
+        star.style.top = topPercent + 'vh';
+        star.style.left = leftPercent + 'vw';
         star.style.animationDelay = delay + 's';
         star.style.animationDuration = duration + 's';
 
@@ -289,8 +311,9 @@
       });
     }
     createNameStars();
+    window.addEventListener('resize', createNameStars);
 
-    /* کنترل موسیقی پس‌زمینه با صدای بسیار ملایم (۲۰ درصد) */
+    /* کنترل موزیک ملایم پس‌زمینه */
     const audio = document.getElementById('bgMusic');
     const musicBtn = document.getElementById('musicBtn');
     audio.volume = 0.20;
@@ -317,7 +340,7 @@
       }
     }
 
-    /* داده‌های ۲۰ فال تخصصی امیدبخش */
+    /* داده‌های ۲۰ فال تخصصی اوتیسم */
     const fortunes = [
       {
         verse: "یوسف گمگشته بازآید به کنعان غم مخور<br>کلبه احزان شود روزی گلستان غم مخور",
@@ -414,12 +437,23 @@
       resultBox.scrollIntoView({ behavior: 'smooth' });
     }
 
-    /* تنظیم پیوندهای اشتراک‌گذاری در پیام‌رسان‌ها */
+    /* لینک‌ها و عملکرد اشتراک‌گذاری */
     const pageUrl = window.location.href;
-    const shareText = encodeURIComponent("معصومه ابراهیم پور شما را به گرفتن فال حافظ یلدایی ویژه مدرسه یاور دعوت می‌کند:\n" + pageUrl);
+    const shareMessage = "معصومه ابراهیم پور شما را به گرفتن فال حافظ یلدایی ویژه مدرسه یاور دعوت می‌کند:\n" + pageUrl;
 
-    document.getElementById('shareWhatsapp').href = `https://api.whatsapp.com/send?text=${shareText}`;
-    document.getElementById('shareEitaa').href = `https://eitaa.com/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent("فال حافظ یلدایی مدرسه یاور - دعوت از طرف معصومه ابراهیم پور")}`;
+    function shareToShad(e) {
+      e.preventDefault();
+      // کپی پیام و لینک به کلیپ‌بورد برای پیست آسان در شاد
+      navigator.clipboard.writeText(shareMessage).then(() => {
+        alert("متن و لینک فال با موفقیت کپی شد! اکنون می‌توانید آن را در گروه شاد ارسال فرمایید.");
+        window.open("https://web.shad.ir", "_blank");
+      }).catch(() => {
+        window.open("https://web.shad.ir", "_blank");
+      });
+    }
+
+    document.getElementById('shareWhatsapp').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareMessage)}`;
+    document.getElementById('shareEitaa').href = `https://eitaa.com/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent("فال حافظ یلدایی مدرسه یاور - معصومه ابراهیم پور")}`;
     document.getElementById('shareBale').href = `https://ble.ir/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent("فال حافظ یلدایی مدرسه یاور - معصومه ابراهیم پور")}`;
     document.getElementById('shareRubika').href = `https://rubika.ir`;
   </script>
