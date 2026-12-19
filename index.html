@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>مدرسه یاور - فال حافظ یلدا ۱۴۰۵</title>
   <style>
     * {
@@ -11,60 +11,63 @@
       padding: 0;
       font-family: Tahoma, 'Segoe UI', sans-serif;
     }
+
     body {
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(rgba(15, 8, 25, 0.85), rgba(15, 8, 25, 0.92)), url('yalda.jpg') no-repeat center center fixed;
+      background: linear-gradient(rgba(10, 5, 20, 0.82), rgba(10, 5, 20, 0.92)), url('yalda.jpg') no-repeat center center fixed;
       background-size: cover;
-      padding: 20px 12px;
-      color: #fff;
+      padding: 15px;
+      color: #ffffff;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* ستاره‌های اسامی بچه‌ها */
-    #stars-layer {
+    /* ستاره‌های اسامی بچه‌ها در کناره‌ها */
+    .star-badge {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
+      color: #fff4ba;
+      font-size: 12px;
+      font-weight: bold;
+      text-shadow: 0 0 8px #f4d98a, 0 0 16px rgba(244, 217, 138, 0.8);
       pointer-events: none;
       z-index: 1;
-      overflow: hidden;
-    }
-    .star-item {
-      position: absolute;
-      color: #fff3b0;
-      font-size: 13px;
-      font-weight: bold;
-      text-shadow: 0 0 8px rgba(255, 230, 120, 0.9), 0 0 16px rgba(244, 217, 138, 0.7);
-      animation: starTwinkle 3s infinite ease-in-out;
+      animation: floatTwinkle 3.5s infinite ease-in-out;
+      user-select: none;
       white-space: nowrap;
     }
-    @keyframes starTwinkle {
-      0%, 100% { opacity: 0.25; transform: scale(0.85); }
-      50% { opacity: 1; transform: scale(1.15); text-shadow: 0 0 15px #ffe596, 0 0 22px #f4d98a; }
+
+    @keyframes floatTwinkle {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.9);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.1);
+        text-shadow: 0 0 14px #ffe79a, 0 0 24px #f4d98a;
+      }
     }
 
-    /* کارت اصلی */
-    .main-card {
+    /* کارت وسط */
+    .card {
       position: relative;
       z-index: 10;
-      background: rgba(30, 16, 45, 0.94);
-      border: 2px solid rgba(244, 217, 138, 0.6);
+      background: rgba(30, 15, 45, 0.94);
+      border: 2px solid rgba(244, 217, 138, 0.55);
       border-radius: 22px;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
       max-width: 560px;
       width: 100%;
       padding: 28px 20px;
       text-align: center;
-      backdrop-filter: blur(10px);
-      margin: auto;
+      backdrop-filter: blur(8px);
+      margin: 20px auto;
     }
-    .profile-pic {
+
+    .profile-img {
       width: 110px;
       height: 110px;
       border-radius: 50%;
@@ -73,15 +76,311 @@
       object-fit: cover;
       margin-bottom: 14px;
     }
+
     h1 {
       font-size: 21px;
       color: #f4d98a;
       margin-bottom: 8px;
+      line-height: 1.4;
     }
+
     .invitation {
       font-size: 15px;
       color: #fce8a6;
       margin-bottom: 12px;
       font-weight: 500;
+      line-height: 1.5;
     }
+
     .subtitle {
+      font-size: 13.5px;
+      color: #e0d0f5;
+      margin-bottom: 20px;
+    }
+
+    .btn-fortune {
+      background: linear-gradient(135deg, #e5a93b, #c27d19);
+      color: #201005;
+      border: none;
+      padding: 13px 34px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 5px 16px rgba(229, 169, 59, 0.45);
+      transition: all 0.25s ease;
+    }
+
+    .btn-fortune:active {
+      transform: scale(0.96);
+    }
+
+    /* کادر نتیجه فال */
+    #result-box {
+      display: none;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(244, 217, 138, 0.4);
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    .verse {
+      font-size: 16.5px;
+      line-height: 2.1;
+      color: #ffffff;
+      margin-bottom: 16px;
+      font-weight: bold;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .interpretation-box {
+      background: rgba(255, 255, 255, 0.08);
+      border-right: 4px solid #f4d98a;
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-align: right;
+    }
+
+    .interpretation-title {
+      color: #f4d98a;
+      font-size: 14.5px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .interpretation-text {
+      color: #f2eff7;
+      font-size: 14px;
+      line-height: 1.95;
+    }
+
+    /* بخش دکمه‌های اشتراک‌گذاری */
+    .share-wrapper {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(244, 217, 138, 0.2);
+    }
+
+    .share-title {
+      font-size: 13px;
+      color: #d8cce8;
+      margin-bottom: 12px;
+    }
+
+    .share-btns-group {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .s-btn {
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 8px 14px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    .s-btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn-shad { background: linear-gradient(135deg, #00b4d8, #0077b6); }
+    .btn-eitaa { background-color: #e56717; }
+    .btn-bale { background-color: #249e6b; }
+    .btn-rubika { background-color: #7b2cbf; }
+    .btn-whatsapp { background-color: #25d366; }
+
+    /* امضا */
+    .signature {
+      margin-top: 22px;
+      font-size: 11.5px;
+      color: #c4aedf;
+      opacity: 0.85;
+      letter-spacing: 0.3px;
+    }
+
+    /* دکمه موزیک */
+    .music-btn {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      z-index: 100;
+      background: rgba(30, 15, 45, 0.85);
+      border: 1px solid #f4d98a;
+      color: #f4d98a;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      font-size: 17px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px 8px;
+      }
+      .card {
+        padding: 22px 14px;
+        border-radius: 18px;
+      }
+      h1 {
+        font-size: 18px;
+      }
+      .profile-img {
+        width: 92px;
+        height: 92px;
+      }
+      .verse {
+        font-size: 15px;
+        line-height: 2;
+      }
+      .interpretation-text {
+        font-size: 13.5px;
+      }
+      .star-badge {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic(event)" title="پخش / توقف موزیک">🎵</button>
+  <audio id="audioPlayer" src="music.mp3" loop preload="auto"></audio>
+
+  <!-- کادر اصلی -->
+  <div class="card">
+    <img src="modir.jpg" alt="معصومه ابراهیم پور" class="profile-img">
+    <h1>مدرسه یاور - فال حافظ یلدا ۱۴۰۵</h1>
+    <p class="invitation">معصومه ابراهیم پور شما را به گرفتن این فال دعوت می‌کند</p>
+    <p class="subtitle">نیت کنید و برای دریافت پیام امیدبخش حافظ دکمه زیر را لمس کنید:</p>
+    
+    <button class="btn-fortune" onclick="showFortune()">گرفتن فال حافظ</button>
+
+    <!-- بخش نتیجه و اشتراک‌گذاری (تنها بعد از کلیک نمایش داده می‌شود) -->
+    <div id="result-box">
+      <div class="verse" id="verseDisplay"></div>
+      <div class="interpretation-box">
+        <div class="interpretation-title">تعبیر و نوید فال:</div>
+        <div class="interpretation-text" id="interDisplay"></div>
+      </div>
+
+      <div class="share-wrapper">
+        <div class="share-title">ارسال این پیام و تعبیر امیدبخش:</div>
+        <div class="share-btns-group">
+          <button onclick="shareText('shad')" class="s-btn btn-shad">شاد 🌟</button>
+          <button onclick="shareText('eitaa')" class="s-btn btn-eitaa">ایتا</button>
+          <button onclick="shareText('bale')" class="s-btn btn-bale">بله</button>
+          <button onclick="shareText('rubika')" class="s-btn btn-rubika">روبیکا</button>
+          <button onclick="shareText('whatsapp')" class="s-btn btn-whatsapp">واتساپ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="signature">ساخته شده با عشق توسط ندا نوروزی</div>
+  </div>
+
+  <script>
+    // اسامی ۳۴ دانش‌آموز مدرسه یاور
+    var students = [
+      "آراد ✨", "ماجد ✨", "پوریا ✨", "مهراد ✨", "ماهان ✨", 
+      "سامیار ✨", "رادین ✨", "کیانوش ✨", "امیررضا ✨", "امیرحسین ✨", 
+      "علیرضا ✨", "آرتین ✨", "طاها ✨", "اهورا ✨", "نوید ✨", 
+      "هویار ✨", "نازنین‌زهرا ✨", "ملیسا ✨", "آیلار ✨", "مبینا ✨", 
+      "ساغر ✨", "منا ✨", "دلوین ✨", "شیرین ✨", "اسماعیل ✨", 
+      "مصطفی ✨", "حیدر ✨", "علی ✨", "محمد ✨", "حامد ✨", 
+      "میلاد ✨", "عباس ✨", "الیاس ✨", "مبین ✨"
+    ];
+
+    function placeStars() {
+      // حذف ستاره‌های قبلی
+      var oldStars = document.querySelectorAll('.star-badge');
+      for (var i = 0; i < oldStars.length; i++) {
+        oldStars[i].remove();
+      }
+
+      var isMobile = window.innerWidth < 768;
+      students.forEach(function(name, index) {
+        var el = document.createElement('div');
+        el.className = 'star-badge';
+        el.innerText = name;
+
+        var isEven = (index % 2 === 0);
+        var leftPos;
+        if (!isMobile) {
+          leftPos = isEven ? (76 + (index % 4) * 5) : (2 + (index % 4) * 4);
+        } else {
+          leftPos = isEven ? (77 + (index % 3) * 6) : (2 + (index % 3) * 5);
+        }
+
+        var topPos = 2 + (index / students.length) * 92;
+        el.style.top = topPos + 'vh';
+        el.style.left = leftPos + 'vw';
+        el.style.animationDelay = ((index * 0.22) % 3) + 's';
+
+        document.body.appendChild(el);
+      });
+    }
+
+    window.addEventListener('load', placeStars);
+    window.addEventListener('resize', placeStars);
+
+    // مدیریت موزیک
+    var audio = document.getElementById('audioPlayer');
+    var musicBtn = document.getElementById('musicBtn');
+    if (audio) {
+      audio.volume = 0.3;
+    }
+
+    function tryPlayMusic() {
+      if (audio && audio.paused) {
+        audio.play().then(function() {
+          musicBtn.innerText = '🔊';
+        }).catch(function() {});
+      }
+    }
+
+    document.body.addEventListener('click', tryPlayMusic, { once: true });
+
+    function toggleMusic(e) {
+      if (e) e.stopPropagation();
+      if (!audio) return;
+      if (audio.paused) {
+        audio.play().then(function() {
+          musicBtn.innerText = '🔊';
+        }).catch(function() {
+          alert("فایل صوتی music.mp3 در دسترس نیست.");
+        });
+      } else {
+        audio.pause();
+        musicBtn.innerText = '🔇';
+      }
+    }
+
+    // ۲۰ فال ویژه و اختصاصی با تعابیر امیدبخش
+    var fortunes = [
+      {
+        versePlain: "یوسف گمگشته بازآید به کنعان غم مخور / کلبه احزان شود روزی گلستان غم مخور",
+        verseHtml: "یوسف گمگشته بازآید به کنعان غم مخور<br>کلبه احزان شود روزی گلستان غم مخور",
+        inter: "غم و دلواپسی را از جان خود دور کنید. هر قدم کوچکی که با عشق و صبوری برمی‌دارید، مانند دانه‌ای در حال ریشه دواندن است. روزهای شکوفایی، زبان گشودن و آرامش فرزند دلبندتان نزدیک است. روزگار پاداش صبر زیبای شما را خواهد داد."
+      },
+      {
+        versePlain: "رسید مژده که ایام غم نخواهد ماند / چنان نماند و چنین نیز هم نخواهد ماند",
+        verseHtml: "رسید مژده که ایام 
