@@ -24,7 +24,7 @@
       position: relative;
     }
 
-    /* لایه ستاره‌ها */
+    /* ستاره‌های اسامی بچه‌ها */
     #stars-container {
       position: fixed;
       top: 0;
@@ -32,7 +32,7 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 1;
+      z-index: 2;
       overflow: hidden;
     }
     .star-name {
@@ -41,21 +41,20 @@
       font-size: 13px;
       font-weight: bold;
       text-shadow: 0 0 10px rgba(255, 235, 150, 0.9), 0 0 20px rgba(244, 217, 138, 0.8);
-      opacity: 0.2;
-      animation: twinkleAndFloat 4.5s infinite ease-in-out;
+      opacity: 0.85;
+      animation: twinkle 3.5s infinite ease-in-out;
       user-select: none;
       white-space: nowrap;
     }
-    @keyframes twinkleAndFloat {
+    @keyframes twinkle {
       0%, 100% {
-        opacity: 0.15;
-        transform: scale(0.85) translateY(0);
-        text-shadow: 0 0 4px rgba(255, 235, 150, 0.4);
+        opacity: 0.3;
+        transform: scale(0.9);
       }
       50% {
         opacity: 1;
-        transform: scale(1.1) translateY(-5px);
-        text-shadow: 0 0 16px rgba(255, 240, 180, 1), 0 0 24px rgba(244, 217, 138, 0.9);
+        transform: scale(1.1);
+        text-shadow: 0 0 16px #ffe596, 0 0 25px #f4d98a;
       }
     }
 
@@ -64,7 +63,7 @@
       position: relative;
       z-index: 10;
       background: rgba(30, 15, 45, 0.93);
-      border: 2px solid rgba(244, 217, 138, 0.45);
+      border: 2px solid rgba(244, 217, 138, 0.5);
       border-radius: 22px;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
       max-width: 580px;
@@ -105,7 +104,7 @@
       background: linear-gradient(135deg, #e5a93b, #c27d19);
       color: #201005;
       border: none;
-      padding: 12px 32px;
+      padding: 13px 34px;
       font-size: 16px;
       font-weight: bold;
       border-radius: 50px;
@@ -114,7 +113,7 @@
       transition: all 0.3s ease;
     }
     .btn:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     /* بخش نتیجه فال */
@@ -123,7 +122,7 @@
       margin-top: 22px;
       padding-top: 18px;
       border-top: 1px dashed rgba(244, 217, 138, 0.4);
-      animation: fadeIn 0.8s ease-in-out;
+      animation: fadeIn 0.7s ease-in-out;
     }
     .verse {
       font-size: 17px;
@@ -152,7 +151,7 @@
       line-height: 1.9;
     }
 
-    /* بخش اشتراک‌گذاری (تنها پس از فال نمایان می‌شود) */
+    /* بخش دکمه‌های اشتراک‌گذاری */
     .share-section {
       margin-top: 22px;
       padding-top: 16px;
@@ -252,7 +251,7 @@
     }
   </style>
 </head>
-<body onclick="playMusicOnce()">
+<body>
 
   <button class="music-toggle" id="musicBtn" onclick="toggleMusic(event)" title="پخش / توقف موسیقی">🎵</button>
   <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
@@ -268,7 +267,7 @@
     
     <button class="btn" onclick="getFortune()">گرفتن فال حافظ</button>
 
-    <!-- کل این بخش همراه با دکمه‌های اشتراک‌گذاری بعد از کلیک نمایش داده می‌شود -->
+    <!-- بخش نتیجه فال همراه با دکمه‌های اشتراک‌گذاری -->
     <div id="result">
       <div class="verse" id="verseText"></div>
       <div class="interpretation-box">
@@ -276,7 +275,6 @@
         <div class="interpretation-text" id="interText"></div>
       </div>
 
-      <!-- دکمه‌های ارسال خودِ فال و تفسیر -->
       <div class="share-section">
         <div class="share-title">ارسال این پیام و تعبیر امیدبخش:</div>
         <div class="share-buttons">
@@ -304,9 +302,9 @@
       "میلاد ✨", "عباس ✨", "الیاس ✨", "مبین ✨"
     ];
 
-    const starsContainer = document.getElementById('stars-container');
     function createNameStars() {
-      starsContainer.innerHTML = '';
+      const container = document.getElementById('stars-container');
+      container.innerHTML = '';
       const isMobile = window.innerWidth < 768;
 
       childrenNames.forEach((name, index) => {
@@ -316,64 +314,54 @@
         
         let leftPercent;
         if (!isMobile) {
-          if (index % 2 === 0) {
-            leftPercent = 74 + Math.random() * 20;
-          } else {
-            leftPercent = 2 + Math.random() * 19;
-          }
+          leftPercent = (index % 2 === 0) ? (75 + (index % 5) * 4) : (2 + (index % 5) * 4);
         } else {
-          if (index % 2 === 0) {
-            leftPercent = 78 + Math.random() * 16;
-          } else {
-            leftPercent = 2 + Math.random() * 16;
-          }
+          leftPercent = (index % 2 === 0) ? (76 + (index % 4) * 5) : (2 + (index % 4) * 4);
         }
 
-        const topPercent = 3 + (index / childrenNames.length) * 90;
-        const delay = Math.random() * 4.5;
-        const duration = 3.2 + Math.random() * 3;
+        const topPercent = 2 + (index / childrenNames.length) * 92;
+        const delay = (index * 0.2) % 3;
 
         star.style.top = topPercent + 'vh';
         star.style.left = leftPercent + 'vw';
         star.style.animationDelay = delay + 's';
-        star.style.animationDuration = duration + 's';
 
-        starsContainer.appendChild(star);
+        container.appendChild(star);
       });
     }
-    createNameStars();
+
+    // ایجاد ستاره‌ها بلافاصله پس از بارگذاری سند
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', createNameStars);
+    } else {
+      createNameStars();
+    }
     window.addEventListener('resize', createNameStars);
 
-    /* مدیریت موزیک */
+    /* مدیریت صوتی */
     const audio = document.getElementById('bgMusic');
     const musicBtn = document.getElementById('musicBtn');
-    audio.volume = 0.25;
-    let isPlaying = false;
+    audio.volume = 0.3;
 
-    function playMusicOnce() {
-      if (!isPlaying) {
-        audio.play().then(() => {
-          isPlaying = true;
-          musicBtn.innerText = '🔊';
-        }).catch(() => {});
-      }
-    }
-
-    window.addEventListener('load', () => {
-      audio.play().then(() => {
-        isPlaying = true;
-        musicBtn.innerText = '🔊';
-      }).catch(() => {});
-    });
-
-    function toggleMusic(e) {
-      e.stopPropagation();
+    function safePlayMusic() {
       if (audio.paused) {
         audio.play().then(() => {
           musicBtn.innerText = '🔊';
-          isPlaying = true;
         }).catch(() => {
-          alert("فایل صوتی یافت نشد. لطفاً مطمئن شوید فایل music.mp3 در گیت‌هاب کنار index.html قرار دارد.");
+          // مرورگر هنوز اجازه پخش نداده
+        });
+      }
+    }
+
+    document.body.addEventListener('click', safePlayMusic, { once: true });
+
+    function toggleMusic(e) {
+      if (e) e.stopPropagation();
+      if (audio.paused) {
+        audio.play().then(() => {
+          musicBtn.innerText = '🔊';
+        }).catch(() => {
+          alert("فایل صوتی music.mp3 یافت نشد یا مرورگر مانع پخش خودکار شد.");
         });
       } else {
         audio.pause();
@@ -381,7 +369,7 @@
       }
     }
 
-    /* داده‌های ۲۰ فال حافظ با رویکرد کودکان اوتیسم */
+    /* داده‌های ۲۰ فال حافظ با رویکرد امید و انگیزه ویژه فرشتگان اوتیسم */
     const fortunes = [
       {
         versePlain: "یوسف گمگشته بازآید به کنعان غم مخور / کلبه احزان شود روزی گلستان غم مخور",
@@ -488,7 +476,10 @@
     let currentFortune = null;
 
     function getFortune() {
-      playMusicOnce();
+      try {
+        safePlayMusic();
+      } catch (err) {}
+
       const randomIndex = Math.floor(Math.random() * fortunes.length);
       currentFortune = fortunes[randomIndex];
       
@@ -498,3 +489,51 @@
       const resultBox = document.getElementById('result');
       resultBox.style.display = 'block';
       resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ارسال فقط بیت و تفسیر بدون لینک سایت */
+    function getShareText() {
+      if (!currentFortune) return "";
+      return "«فال حافظ یلدا - مدرسه یاور»\n\n" +
+             "✨ بیت حافظ:\n" + currentFortune.versePlain + "\n\n" +
+             "🌱 تعبیر و نوید فال:\n" + currentFortune.inter + "\n\n" +
+             "یلدا مبارک 🍉✨";
+    }
+
+    function shareFortune(platform) {
+      const text = getShareText();
+      if (!text) return;
+
+      if (platform === 'shad') {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => {
+            alert("متن فال و تعبیر با موفقیت کپی شد! اکنون پیام‌رسان شاد باز می‌شود تا آن را در گروه یا چت مورد نظرتان جای‌گذاری (Paste) کنید.");
+            window.open("https://web.shad.ir", "_blank");
+          }).catch(() => {
+            window.open("https://web.shad.ir", "_blank");
+          });
+        } else {
+          window.open("https://web.shad.ir", "_blank");
+        }
+      } else if (platform === 'whatsapp') {
+        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+      } else if (platform === 'eitaa') {
+        window.open(`https://eitaa.com/share/url?text=${encodeURIComponent(text)}`, '_blank');
+      } else if (platform === 'bale') {
+        window.open(`https://ble.ir/share/url?text=${encodeURIComponent(text)}`, '_blank');
+      } else if (platform === 'rubika') {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => {
+            alert("متن فال کپی شد! اکنون روبیکا باز می‌شود تا آن را ارسال کنید.");
+            window.open("https://rubika.ir", "_blank");
+          }).catch(() => {
+            window.open("https://rubika.ir", "_blank");
+          });
+        } else {
+          window.open("https://rubika.ir", "_blank");
+        }
+      }
+    }
+  </script>
+</body>
+</html>
