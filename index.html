@@ -1,101 +1,231 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مدرسه یاور - فال حافظ یلدا ۱۴۰۵</title>
-    <style>
-        * { box-sizing: border-box; font-family: Tahoma, 'Segoe UI', sans-serif; }
-        body {
-            margin: 0; min-height: 100vh; display: flex; flex-direction: column;
-            justify-content: center; align-items: center;
-            background: #12041e url('yalda.jpg') no-repeat center center fixed;
-            background-size: cover; color: #fff; padding: 20px; position: relative;
-        }
-        body::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(15, 5, 25, 0.65); z-index: 1;
-        }
-        .container {
-            position: relative; z-index: 2; background: rgba(35, 12, 48, 0.85);
-            padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            width: 100%; max-width: 500px; text-align: center;
-            border: 2px solid rgba(212, 175, 55, 0.4);
-        }
-        /* استایل دایره‌ای عکس مدیر */
-        .manager-img {
-            width: 90px; height: 90px; border-radius: 50%;
-            object-fit: cover; border: 3px solid #d4af37;
-            margin: 0 auto 15px auto; display: block;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-        }
-        h1 { font-size: 1.4rem; color: #f3e5ab; margin-bottom: 20px; }
-        .btn {
-            background: linear-gradient(135deg, #d4af37, #aa771c); color: #fff;
-            border: none; padding: 12px 30px; font-size: 1rem; border-radius: 30px;
-            cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(212,175,55,0.4);
-            transition: 0.3s; margin-top: 10px;
-        }
-        .btn:hover { transform: scale(1.05); background: linear-gradient(135deg, #e5c158, #bd8522); }
-        .result-box {
-            margin-top: 25px; padding: 20px; background: rgba(20, 5, 30, 0.9);
-            border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.3);
-            display: none; text-align: right;
-        }
-        .poem { font-size: 1.1rem; line-height: 1.8; color: #fff8dc; margin-bottom: 12px; white-space: pre-line; }
-        .meaning { font-size: 0.95rem; line-height: 1.6; color: #ddd; border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 10px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدرسه یاور - فال حافظ یلدا ۱۴۰۵</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, 'Segoe UI', sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(rgba(10, 5, 20, 0.72), rgba(10, 5, 20, 0.85)), url('yalda.jpg') no-repeat center center fixed;
+      background-size: cover;
+      padding: 20px;
+      color: #fff;
+    }
+    .card {
+      background: rgba(30, 15, 45, 0.88);
+      border: 2px solid rgba(244, 217, 138, 0.45);
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+      max-width: 620px;
+      width: 100%;
+      padding: 35px 25px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .profile-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid #f4d98a;
+      box-shadow: 0 0 20px rgba(244, 217, 138, 0.6);
+      object-fit: cover;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 24px;
+      color: #f4d98a;
+      margin-bottom: 8px;
+    }
+    .invitation {
+      font-size: 16px;
+      color: #fce8a6;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #e0d0f5;
+      margin-bottom: 25px;
+    }
+    .btn {
+      background: linear-gradient(135deg, #e5a93b, #c27d19);
+      color: #201005;
+      border: none;
+      padding: 13px 34px;
+      font-size: 17px;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(229, 169, 59, 0.45);
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(229, 169, 59, 0.65);
+    }
+    #result {
+      display: none;
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px dashed rgba(244, 217, 138, 0.4);
+      animation: fadeIn 0.8s ease-in-out;
+    }
+    .verse {
+      font-size: 19px;
+      line-height: 2;
+      color: #ffffff;
+      margin-bottom: 18px;
+      font-weight: bold;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    }
+    .interpretation-box {
+      background: rgba(255, 255, 255, 0.08);
+      border-right: 4px solid #f4d98a;
+      padding: 16px 20px;
+      border-radius: 12px;
+      text-align: right;
+    }
+    .interpretation-title {
+      color: #f4d98a;
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    .interpretation-text {
+      color: #f0edf5;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- عکس دایره‌ای مدیر -->
-        <img src="modir.jpg" alt="مدیر مدرسه" class="manager-img">
-        
-        <h1>مدرسه یاور - فال حافظ یلدا ۱۴۰۵</h1><p style="margin: 8px 0 18px; color: #f4d98a; font-size: 20px; font-weight: 600;">
-  معصومه ابراهیم پور شما را به گرفتن این فال دعوت می‌کند
-</p>
+  <div class="card">
+    <img src="modir.jpg" alt="مدیر مدرسه" class="profile-img">
+    <h1>مدرسه یاور - فال حافظ یلدا ۱۴۰۵</h1>
+    <p class="invitation">معصومه ابراهیم پور شما را به گرفتن این فال دعوت می‌کند</p>
+    <p class="subtitle">نیت کنید و برای شنیدن کلام امیدبخش حافظ روی دکمه زیر کلیک نمایید:</p>
+    
+    <button class="btn" onclick="getFortune()">گرفتن فال حافظ</button>
 
-        <p style="font-size: 0.9rem; color: #ccc;">نیت کنید و روی دکمه زیر کلیک نمایید:</p>
-        
-        <button class="btn" onclick="getFortune()">گرفتن فال حافظ</button>
-        
-        <div id="result" class="result-box">
-            <div id="poemText" class="poem"></div>
-            <div id="meaningText" class="meaning"></div>
-        </div>
+    <div id="result">
+      <div class="verse" id="verseText"></div>
+      <div class="interpretation-box">
+        <div class="interpretation-title">تعبیر و نوید فال:</div>
+        <div class="interpretation-text" id="interText"></div>
+      </div>
     </div>
+  </div>
 
-    <script>
-        const fortunes = [
-            {
-                poem: "دیشب طرب تو بود و من و نالهٔ سرود\s\nجای تو خالی است که تدبیر من چه بود\s\nای صبا نکهتی از خاک ره یار بیار\s\nببر اندوه دل و مژدهٔ دلدار بیار",
-                meaning: "تعبیر: روزگارتان روشن و پر از برکت خواهد شد. دوری‌ها به پایان می‌رسد و خبری خوش از کسی که دوستش دارید دلتان را شاد می‌کند. با امید به آینده گام بردارید."
-            },
-            {
-                poem: "ساقی بیا که یار ز راه فراق رفت\s\nآن شوخِ تندخو ز سر اتفاق رفت\s\nما را به آرزوی وصال تو زنده داشت\s\nوان دم که تیرِ غمزده در اشتیاق رفت",
-                meaning: "تعبیر: صبر و شکیبایی پیشه کنید؛ سختی‌ها موقتی است و به زودی گشایشی بزرگ در کارهای شما پدیدار خواهد شد که به هدف دلخواه می‌رسید."
-            },
-            {
-                poem: "هر آن کس که در این حلقه نیست زنده به عشق\s\nبر او نمرده به فتوای من نماز کنید\s\nمیان عاشق و معشوق فرق بسیار است\s\nچو یار گفت فلان، دلبرانه‌تر ناز کنید",
-                meaning: "تعبیر: با محبت و دلی پاک به استقبال آینده بروید. نیت شما خیر است و اگر با پشتکار ادامه دهید، به موفقیت دست خواهید یافت."
-            },
-            {
-                poem: "صبا به لطفت بگو آن غزال رعنا را\s\nکه سر به کوه و بیابان تو داده‌ای ما را\s\nشکسته شد دل من، به بوی زلف سیاه\s\nخدا در این شب یلدا دهد مراد شما را",
-                meaning: "تعبیر: شب یلدا و روزهای خوشی در راه است. دعایتان مستجاب می‌شود و به آرزوی قلبی خود خواهید رسید."
-            }
-        ];
+  <script>
+    const fortunes = [
+      {
+        verse: "یوسف گمگشته بازآید به کنعان غم مخور<br>کلبه احزان شود روزی گلستان غم مخور",
+        inter: "غم و دلواپسی را از جان خود دور کنید. هر قدم کوچکی که با عشق و صبوری برمی‌دارید، مانند دانه‌ای در حال ریشه دواندن است. روزهای شکوفایی، زبان گشودن و آرامش فرزند دلبندتان نزدیک است. روزگار پاداش صبر زیبای شما را خواهد داد."
+      },
+      {
+        verse: "رسید مژده که ایام غم نخواهد ماند<br>چنان نماند و چنین نیز هم نخواهد ماند",
+        inter: "اگر امروز روز سختی بود یا حس کردید پیشرفت کند است، بدانید که این خستگی‌ها ماندگار نیست. ذهن و توانمندی این فرشتهٔ معصوم پیوسته در حال بالندگی است. با چشم دل، پیشرفت‌های ریز اما معجزه‌آسای او را ببینید و به آینده دلگرم باشید."
+      },
+      {
+        verse: "سحر بلبل حکایت با صبا کرد<br>که عشق روی گل با ما چه‌ها کرد",
+        inter: "تلاش‌های شبانه‌روزی و بدون چشم‌داشت شما به عنوان والد یا آموزگار، والاترین نوع عشق است. این عشق بی‌صدا معجزه می‌آفریند. قفل‌های ارتباطی یکی پس از دیگری گشوده خواهند شد؛ به این مسیر پرنور ایمان داشته باشید."
+      },
+      {
+        verse: "در بیابان گر به شوق کعبه خواهی زد قدم<br>سرزنش‌ها گر کند خار مغیلان غم مخور",
+        inter: "شاید گاهی قضاوت‌های ناآگاهانهٔ دیگران یا دشواری‌های توانبخشی دلتان را بلرزاند؛ اما مقصد شما مقدس است. هر نگاه پرمهر و هر واژهٔ نو از سوی کودک، پاداش قدم‌های استوار شماست. بی‌اعتنا به خستگی‌ها به جلو حرکت کنید."
+      },
+      {
+        verse: "صبر و ظفر هر دو دوستان قدیمند<br>بر اثر صبر نوبت ظفر آید",
+        inter: "کلید زرین رشد و شکوفایی کودکان طیف، هم‌نشینی صبر و امید است. مطمئن باشید هیچ تمرین، نگاه و کلام محبت‌آمیزی بی‌اثر نمی‌ماند. پیروزی و آرامش، ثمرهٔ حتمی این ایستادگی مادرانه، پدرانه و معلمانه است."
+      },
+      {
+        verse: "مژده ای دل که مسیحا نفسی می‌آید<br>که ز انفاس خوشش بوی کسی می‌آید",
+        inter: "افق‌های روشن در انتظار شماست. گشایشی تازه در ارتباط کلامی، رفتاری و یادگیری فرزندتان رخ خواهد داد که خستگی تمام این ایام را از تنتان می‌زداید. امیدی تازه در دلتان جوانه خواهد زد."
+      },
+      {
+        verse: "همای گو مفکن سایه شرف هرگز<br>در آن دیار که طوطی کم از زغن باشد",
+        inter: "کودک شما گوهری بی‌همتا با هوش و نگاهی متفاوت به جهان است. او را با معیارهای عادی نسنجید؛ استعدادهای شگفت‌انگیز و خفته‌ای در وجود پاک او هست که به زودی شما را شگفت‌زده و سربلند خواهد کرد."
+      },
+      {
+        verse: "گر چه منزل بس خطرناک است و مقصد بس بعید<br>هیچ راهی نیست کان را نیست پایان غم مخور",
+        inter: "مسیر آموزش و رشد ممکن است طولانی به نظر برسد، اما هیچ تلاش عاشقانه‌ای بی‌نتیجه نمی‌ماند. کودک شما روز‌به‌روز استوارتر و مستقل‌تر خواهد شد. دست پروردگار یار و نگهدار شماست."
+      },
+      {
+        verse: "دائما یکسان نباشد حال دوران غم مخور<br>دور گردون گر دو روزی بر مراد ما نرفت",
+        inter: "بی‌قراری‌ها یا چالش‌های امروز را همیشگی ندانید؛ کودک شما در حال یادگیری درک جهان است و مغز پویا و توانمندش هر روز راه‌های تازه‌ای برای ارتباط پیدا می‌کند. فردا آرام‌تر و روشن‌تر از دیروز خواهد بود."
+      },
+      {
+        verse: "چو گل گر خرده‌ای داری خدا را صرف عشرت کن<br>که قارون را غلط‌ها داد سودای زراندوزی",
+        inter: "هر پیروزی کوچک را جشن بگیرید؛ یک تماس چشمی، یک لبخند معنادار، یا گفتن یک کلمهٔ تازه. همین شادمانی‌های کوچک، انرژی و بال پرواز فرزند شما برای جهش‌های بزرگ‌تر در آینده خواهند بود."
+      },
+      {
+        verse: "نوبهار است در آن کوش که خوشدل باشی<br>که بسی گل بدمد باز و تو در گل باشی",
+        inter: "فصل رویش و تحول در راه است. روحیه‌تان را بالا نگه دارید زیرا کودک، امید و آرامش را مستقیماً از چشم‌های شما جذب می‌کند. شادابی شما بزرگ‌ترین داروی رشد فرزندتان است."
+      },
+      {
+        verse: "غنچه گو تنگ دل از کار فرو بسته مباش<br>کز دم صبح مدد یابی و انفاس سحر",
+        inter: "اگر حس می‌کنید درهای پیشرفت در نقطه‌ای متوقف شده، دلگیر نباشید. ذهن کودک در حال پردازش درونی است و به زودی با یک گام بزرگ رو به جلو، شما را سرشار از شوق خواهد کرد."
+      },
+      {
+        verse: "ساقی بیا که یار ز رخ پرده برگرفت<br>کار چراغ خلوتیان باز درگرفت",
+        inter: "نقاب تنهایی و سکوت کودک شکسته خواهد شد. او به زودی راهی زیبا برای ابراز محبت و مهر درونی‌اش به شما پیدا می‌کند؛ محبتی خالص، زلال و آسمانی که خستگی تمام جهان را از یادتان می‌برد."
+      },
+      {
+        verse: "درخت دوستی بنشان که کام دل به بار آرد<br>نهال دشمنی برکن که رنج بی‌شمار آرد",
+        inter: "مهربانی و پذیرش بی‌قید و شرط شما بهترین خاک برای رشد این نهال لطیف است. پیوند عاطفی عمیقی که میان شما و او ساخته شده، بزرگ‌ترین تکیه‌گاه او در عبور از همهٔ چالش‌هاست."
+      },
+      {
+        verse: "امیدوار بود آدمی به خیر کسان<br>مرا به خیر تو امید نیست شر مرسان",
+        inter: "نگاه جامعه و اطرافیان هر چه باشد، قهرمان واقعی زندگی این کودک شمایید. اعتماد به نفس را در دلتان تقویت کنید؛ توانایی شما در درک نیازهای فرزندتان بی‌نظیر و ستودنی است."
+      },
+      {
+        verse: "صبح است ساقیا قدحی پرشراب کن<br>دور فلک درنگ ندارد شتاب کن",
+        inter: "هر روز یک فرصت طلایی و تازه برای کشف یک توانایی جدید است. با انگیزه و نشاط روزتان را آغاز کنید؛ تمرین‌های پیوسته و خستگی‌ناپذیرتان به سرعت در حال تبدیل شدن به مهارت‌های ماندگار هستند."
+      },
+      {
+        verse: "شکر ایزد که میان من و او صلح افتاد<br>صوفیان رقص‌کنان ساغر شکرانه زدند",
+        inter: "آرامش و تعادل رفتاری به زودی در خانه و کلاس حکمفرما می‌شود. چالش‌های ارتباطی به درک متقابل و صمیمیت بیشتر بدل خواهند شد و روزهای پر از آرامش پیش روی شماست."
+      },
+      {
+        verse: "خرم آن روز کزین منزل ویران بروم<br>راحت جان طلبم و از پی جانان بروم",
+        inter: "خستگی‌های مسیر را رها کنید و به افق‌های روشن چشم بدوزید. آموزش‌های امروز، زیربنای استقلال و سربلندی فردای این فرزند عزیز خواهد بود. نتیجهٔ صبوری خود را به زیبایی خواهید دید."
+      },
+      {
+        verse: "گفت آسان گیر بر خود کارها کز روی طبع<br>سخت می‌گردد جهان بر مردمان سخت‌کوش",
+        inter: "به خودتان سخت نگیرید و خودتان را سرزنش نکنید. شما فراتر از توانتان فداکاری کرده‌اید. کمی به خود استراحت و آرامش هدیه دهید؛ یک والد یا معلم آرام، معجزه‌گرترین حامی کودک است."
+      },
+      {
+        verse: "شاه شمشادقدان خسرو شیرین‌دهنان<br>که به مژگان شکند قلب همه صف‌شکنان",
+        inter: "فرزند دلبند شما توانایی‌های شگفت و منحصر‌به‌فردی دارد که به مرور نمایان می‌شود. به او و قدرت بی‌انتهای وجودش باور داشته باشید؛ آینده از آنِ دل‌های صبور و امیدوار است."
+      }
+    ];
 
-        function getFortune() {
-            const randomIndex = Math.floor(Math.random() * fortunes.length);
-            const selected = fortunes[randomIndex];
-            
-            document.getElementById('poemText').innerText = selected.poem;
-            document.getElementById('meaningText').innerText = selected.meaning;
-            
-            const resultBox = document.getElementById('result');
-            resultBox.style.display = 'block';
-        }
-    </script>
+    function getFortune() {
+      const randomIndex = Math.floor(Math.random() * fortunes.length);
+      const selected = fortunes[randomIndex];
+      
+      document.getElementById('verseText').innerHTML = selected.verse;
+      document.getElementById('interText').innerHTML = selected.inter;
+      
+      const resultBox = document.getElementById('result');
+      resultBox.style.display = 'block';
+      resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
 </body>
 </html>
