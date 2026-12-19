@@ -3,48 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>فال حافظ</title>
+  <title>مدرسه یاور - فال حافظ یلدا ۱۴۰۵</title>
   <style>
     * { box-sizing: border-box; font-family: Tahoma, 'Segoe UI', sans-serif; }
     body {
       margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: center;
-      background: radial-gradient(circle, #2b1055, #0a0118); color: #fff; padding: 20px;
+      background: #12041e url('yalda.webp') no-repeat center center fixed;
+      background-size: cover; color: #fff; padding: 20px; position: relative;
+    }
+    body::before {
+      content: ""; position: absolute; top:0; left:0; right:0; bottom:0;
+      background: rgba(10, 2, 20, 0.65); z-index: 1;
     }
     .card {
-      background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 20px;
-      padding: 30px; max-width: 480px; width: 100%; text-align: center;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+      position: relative; z-index: 2;
+      background: rgba(25, 8, 40, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 215, 0, 0.4); border-radius: 24px;
+      padding: 30px; max-width: 490px; width: 100%; text-align: center;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.7);
     }
     .cover-img {
-      width: 130px; height: 130px; border-radius: 50%; object-fit: cover;
+      width: 125px; height: 125px; border-radius: 50%; object-fit: cover;
       border: 3px solid #ffd700; margin: 0 auto 15px; display: block;
-      box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
     }
-    h1 { color: #ffd700; margin: 10px 0; font-size: 1.5rem; }
-    p.intro { color: #e0e0e0; font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px; }
+    .school-title { color: #f9d976; font-size: 1.1rem; margin: 0; font-weight: normal; }
+    h1 { color: #ffd700; margin: 8px 0; font-size: 1.6rem; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+    p.intro { color: #f0e6d2; font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px; }
     .btn {
-      background: linear-gradient(45deg, #d4af37, #f3e5ab); color: #331d00;
-      border: none; padding: 12px 30px; font-size: 1rem; font-weight: bold;
-      border-radius: 25px; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 15px rgba(212,175,55,0.4);
+      background: linear-gradient(45deg, #d4af37, #f6e27a); color: #2e1700;
+      border: none; padding: 13px 32px; font-size: 1.05rem; font-weight: bold;
+      border-radius: 30px; cursor: pointer; transition: 0.3s;
+      box-shadow: 0 5px 20px rgba(212,175,55,0.45);
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212,175,55,0.6); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(212,175,55,0.7); }
     .result-box {
-      margin-top: 25px; padding: 20px; background: rgba(0, 0, 0, 0.35);
-      border-radius: 15px; border-right: 4px solid #ffd700; display: none; text-align: right;
+      margin-top: 25px; padding: 22px; background: rgba(0, 0, 0, 0.5);
+      border-radius: 16px; border-right: 5px solid #ffd700; display: none; text-align: right;
       animation: fadeIn 0.6s ease;
     }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .verse { color: #fff; font-size: 1.05rem; line-height: 2; margin-bottom: 12px; white-space: pre-line; text-align: center; font-weight: 500; }
-    .inte { color: #ffe699; font-size: 0.9rem; line-height: 1.7; border-top: 1px dashed rgba(255,215,0,0.3); padding-top: 10px; }
+    .verse { color: #fff; font-size: 1.1rem; line-height: 2.1; margin-bottom: 15px; white-space: pre-line; text-align: center; font-weight: 500; text-shadow: 0 2px 4px rgba(0,0,0,0.6); }
+    .inte { color: #ffe8a1; font-size: 0.92rem; line-height: 1.8; border-top: 1px dashed rgba(255,215,0,0.3); padding-top: 12px; }
   </style>
 </head>
 <body>
   <div class="card">
-    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400" alt="حافظ" class="cover-img">
-    <h1>فال حافظ</h1>
+    <!-- عکس مدیر مدرسه -->
+    <img src="modir.jpg" alt="مدیر محترم مدرسه یاور" class="cover-img">
+    <div class="school-title">مدرسه یاور</div>
+    <h1>فال حافظ یلدا ۱۴۰۵</h1>
     <p class="intro">نیت کنید و دل به کلام لسان‌الغیب بسپارید...</p>
-    <button class="btn" onclick="takeFal()">گرفتن فال حافظ</button>
+    <button class="btn" onclick="takeFal()">گرفتن فال حافظ 🍉</button>
     
     <div id="result" class="result-box">
       <div class="verse" id="falVerse"></div>
@@ -64,15 +74,19 @@
       },
       {
         verse: "صبر و ظفر هر دو دوستان قدیمند\nبر اثر صبر نوبت ظفر آید",
-        inte: "تعبیر فال: کلید کامیابی در این کار صبر است. از عجله بپرهیزید؛ گذر زمان و پشتکار، شیرین‌ترین پاداش را به همراه خواهد داشت."
+        inte: "تعبیر فال: کلید کامیابی در این کار صبر است. از عجله بپرهیزید؛ گذر زمان و پشتکار، بهترین و شیرین‌ترین نتیجه را به همراه خواهد داشت."
+      },
+      {
+        verse: "در بیابان گر به شوق کعبه خواهی زد قدم\nسرزنش‌ها گر کند خار مغیلان غم مخور",
+        inte: "تعبیر فال: هدفی ارزشمند در سر دارید. در این مسیر به موانع و صحبت‌های دلسردکننده اعتنا نکنید و با اراده به راهتان ادامه دهید."
       },
       {
         verse: "رسید مژده که ایام غم نخواهد ماند\nچنان نماند و چنین نیز هم نخواهد ماند",
-        inte: "تعبیر فال: غم و دغدغه‌های فعلی موقتی و گذرا هستند. افق‌های روشن و خبرهای دلگرم‌کننده‌ای در پیش دارید."
+        inte: "تعبیر فال: نگرانی‌ها موقتی هستند. افق‌های روشن، خوشی و خبرهای مسرت‌بخش در پیش دارید."
       },
       {
         verse: "دوش وقت سحر از غصه نجاتم دادند\nواندر آن ظلمت شب آب حیاتم دادند",
-        inte: "تعبیر فال: گره‌ای که در کارتان افتاده به زودی با کمکی غیبی و غیرمنتظره باز می‌شود. به خداوند امیدوار باشید."
+        inte: "تعبیر فال: گره‌ای که در کارتان افتاده با عنایت خداوند باز می‌شود. دلی شاد و خاطری آسوده نصیبتان خواهد شد."
       }
     ];
 
