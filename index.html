@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>مدرسه یاور - فال حافظ یلدا ۱۴۰۵</title>
   <style>
     * {
@@ -16,524 +16,72 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(rgba(10, 5, 20, 0.8), rgba(10, 5, 20, 0.9)), url('yalda.jpg') no-repeat center center fixed;
+      background: linear-gradient(rgba(15, 8, 25, 0.85), rgba(15, 8, 25, 0.92)), url('yalda.jpg') no-repeat center center fixed;
       background-size: cover;
-      padding: 15px;
+      padding: 20px 12px;
       color: #fff;
       overflow-x: hidden;
       position: relative;
     }
 
     /* ستاره‌های اسامی بچه‌ها */
-    #stars-container {
+    #stars-layer {
       position: fixed;
       top: 0;
       left: 0;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
       pointer-events: none;
-      z-index: 2;
+      z-index: 1;
       overflow: hidden;
     }
-    .star-name {
+    .star-item {
       position: absolute;
-      color: #fff7d6;
+      color: #fff3b0;
       font-size: 13px;
       font-weight: bold;
-      text-shadow: 0 0 10px rgba(255, 235, 150, 0.9), 0 0 20px rgba(244, 217, 138, 0.8);
-      opacity: 0.85;
-      animation: twinkle 3.5s infinite ease-in-out;
-      user-select: none;
+      text-shadow: 0 0 8px rgba(255, 230, 120, 0.9), 0 0 16px rgba(244, 217, 138, 0.7);
+      animation: starTwinkle 3s infinite ease-in-out;
       white-space: nowrap;
     }
-    @keyframes twinkle {
-      0%, 100% {
-        opacity: 0.3;
-        transform: scale(0.9);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.1);
-        text-shadow: 0 0 16px #ffe596, 0 0 25px #f4d98a;
-      }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); text-shadow: 0 0 15px #ffe596, 0 0 22px #f4d98a; }
     }
 
     /* کارت اصلی */
-    .card {
+    .main-card {
       position: relative;
       z-index: 10;
-      background: rgba(30, 15, 45, 0.93);
-      border: 2px solid rgba(244, 217, 138, 0.5);
+      background: rgba(30, 16, 45, 0.94);
+      border: 2px solid rgba(244, 217, 138, 0.6);
       border-radius: 22px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
-      max-width: 580px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75);
+      max-width: 560px;
       width: 100%;
-      padding: 30px 20px;
+      padding: 28px 20px;
       text-align: center;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       margin: auto;
     }
-    .profile-img {
+    .profile-pic {
       width: 110px;
       height: 110px;
       border-radius: 50%;
       border: 3.5px solid #f4d98a;
       box-shadow: 0 0 18px rgba(244, 217, 138, 0.6);
       object-fit: cover;
-      margin-bottom: 15px;
+      margin-bottom: 14px;
     }
     h1 {
       font-size: 21px;
       color: #f4d98a;
       margin-bottom: 8px;
-      line-height: 1.4;
     }
     .invitation {
       font-size: 15px;
       color: #fce8a6;
       margin-bottom: 12px;
       font-weight: 500;
-      line-height: 1.5;
     }
     .subtitle {
-      font-size: 13.5px;
-      color: #e0d0f5;
-      margin-bottom: 20px;
-    }
-    .btn {
-      background: linear-gradient(135deg, #e5a93b, #c27d19);
-      color: #201005;
-      border: none;
-      padding: 13px 34px;
-      font-size: 16px;
-      font-weight: bold;
-      border-radius: 50px;
-      cursor: pointer;
-      box-shadow: 0 5px 16px rgba(229, 169, 59, 0.45);
-      transition: all 0.3s ease;
-    }
-    .btn:active {
-      transform: scale(0.96);
-    }
-
-    /* بخش نتیجه فال */
-    #result {
-      display: none;
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px dashed rgba(244, 217, 138, 0.4);
-      animation: fadeIn 0.7s ease-in-out;
-    }
-    .verse {
-      font-size: 17px;
-      line-height: 2.1;
-      color: #ffffff;
-      margin-bottom: 16px;
-      font-weight: bold;
-      text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
-    }
-    .interpretation-box {
-      background: rgba(255, 255, 255, 0.08);
-      border-right: 4px solid #f4d98a;
-      padding: 14px 16px;
-      border-radius: 12px;
-      text-align: right;
-    }
-    .interpretation-title {
-      color: #f4d98a;
-      font-size: 14.5px;
-      font-weight: bold;
-      margin-bottom: 6px;
-    }
-    .interpretation-text {
-      color: #f0edf5;
-      font-size: 14px;
-      line-height: 1.9;
-    }
-
-    /* بخش دکمه‌های اشتراک‌گذاری */
-    .share-section {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(244, 217, 138, 0.2);
-    }
-    .share-title {
-      font-size: 13px;
-      color: #d8cce8;
-      margin-bottom: 12px;
-    }
-    .share-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .share-btn {
-      text-decoration: none;
-      color: #fff;
-      font-size: 12px;
-      font-weight: bold;
-      padding: 8px 14px;
-      border-radius: 20px;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      cursor: pointer;
-    }
-    .share-btn:active {
-      transform: scale(0.95);
-    }
-    .btn-shad { background: linear-gradient(135deg, #00b4d8, #0077b6); box-shadow: 0 0 10px rgba(0,180,216,0.4); }
-    .btn-eitaa { background-color: #e56717; }
-    .btn-bale { background-color: #249e6b; }
-    .btn-rubika { background-color: #7b2cbf; }
-    .btn-whatsapp { background-color: #25d366; }
-
-    /* امضا */
-    .creator-tag {
-      margin-top: 22px;
-      font-size: 11.5px;
-      color: #bfa6d9;
-      opacity: 0.85;
-      letter-spacing: 0.3px;
-    }
-
-    /* دکمه شناور موزیک */
-    .music-toggle {
-      position: fixed;
-      top: 15px;
-      left: 15px;
-      z-index: 100;
-      background: rgba(30, 15, 45, 0.85);
-      border: 1px solid #f4d98a;
-      color: #f4d98a;
-      border-radius: 50%;
-      width: 42px;
-      height: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-      font-size: 17px;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 12px 10px;
-      }
-      .card {
-        padding: 24px 14px;
-        border-radius: 18px;
-      }
-      h1 {
-        font-size: 18px;
-      }
-      .profile-img {
-        width: 95px;
-        height: 95px;
-      }
-      .verse {
-        font-size: 15.5px;
-        line-height: 2;
-      }
-      .interpretation-text {
-        font-size: 13.5px;
-      }
-      .star-name {
-        font-size: 11px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <button class="music-toggle" id="musicBtn" onclick="toggleMusic(event)" title="پخش / توقف موسیقی">🎵</button>
-  <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
-
-  <!-- ستاره‌های اسامی بچه‌ها -->
-  <div id="stars-container"></div>
-
-  <div class="card">
-    <img src="modir.jpg" alt="معصومه ابراهیم پور" class="profile-img">
-    <h1>مدرسه یاور - فال حافظ یلدا ۱۴۰۵</h1>
-    <p class="invitation">معصومه ابراهیم پور شما را به گرفتن این فال دعوت می‌کند</p>
-    <p class="subtitle">نیت کنید و برای دریافت پیام امیدبخش حافظ دکمه زیر را لمس کنید:</p>
-    
-    <button class="btn" onclick="getFortune()">گرفتن فال حافظ</button>
-
-    <!-- بخش نتیجه فال همراه با دکمه‌های اشتراک‌گذاری -->
-    <div id="result">
-      <div class="verse" id="verseText"></div>
-      <div class="interpretation-box">
-        <div class="interpretation-title">تعبیر و نوید فال:</div>
-        <div class="interpretation-text" id="interText"></div>
-      </div>
-
-      <div class="share-section">
-        <div class="share-title">ارسال این پیام و تعبیر امیدبخش:</div>
-        <div class="share-buttons">
-          <a onclick="shareFortune('shad')" class="share-btn btn-shad">شاد 🌟</a>
-          <a onclick="shareFortune('eitaa')" class="share-btn btn-eitaa">ایتا</a>
-          <a onclick="shareFortune('bale')" class="share-btn btn-bale">بله</a>
-          <a onclick="shareFortune('rubika')" class="share-btn btn-rubika">روبیکا</a>
-          <a onclick="shareFortune('whatsapp')" class="share-btn btn-whatsapp">واتساپ</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- امضای سازنده -->
-    <div class="creator-tag">ساخته شده با عشق توسط ندا نوروزی</div>
-  </div>
-
-  <script>
-    const childrenNames = [
-      "آراد ✨", "ماجد ✨", "پوریا ✨", "مهراد ✨", "ماهان ✨", 
-      "سامیار ✨", "رادین ✨", "کیانوش ✨", "امیررضا ✨", "امیرحسین ✨", 
-      "علیرضا ✨", "آرتین ✨", "طاها ✨", "اهورا ✨", "نوید ✨", 
-      "هویار ✨", "نازنین‌زهرا ✨", "ملیسا ✨", "آیلار ✨", "مبینا ✨", 
-      "ساغر ✨", "منا ✨", "دلوین ✨", "شیرین ✨", "اسماعیل ✨", 
-      "مصطفی ✨", "حیدر ✨", "علی ✨", "محمد ✨", "حامد ✨", 
-      "میلاد ✨", "عباس ✨", "الیاس ✨", "مبین ✨"
-    ];
-
-    function createNameStars() {
-      const container = document.getElementById('stars-container');
-      container.innerHTML = '';
-      const isMobile = window.innerWidth < 768;
-
-      childrenNames.forEach((name, index) => {
-        const star = document.createElement('div');
-        star.className = 'star-name';
-        star.innerText = name;
-        
-        let leftPercent;
-        if (!isMobile) {
-          leftPercent = (index % 2 === 0) ? (75 + (index % 5) * 4) : (2 + (index % 5) * 4);
-        } else {
-          leftPercent = (index % 2 === 0) ? (76 + (index % 4) * 5) : (2 + (index % 4) * 4);
-        }
-
-        const topPercent = 2 + (index / childrenNames.length) * 92;
-        const delay = (index * 0.2) % 3;
-
-        star.style.top = topPercent + 'vh';
-        star.style.left = leftPercent + 'vw';
-        star.style.animationDelay = delay + 's';
-
-        container.appendChild(star);
-      });
-    }
-
-    // ایجاد ستاره‌ها بلافاصله پس از بارگذاری سند
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', createNameStars);
-    } else {
-      createNameStars();
-    }
-    window.addEventListener('resize', createNameStars);
-
-    /* مدیریت صوتی */
-    const audio = document.getElementById('bgMusic');
-    const musicBtn = document.getElementById('musicBtn');
-    audio.volume = 0.3;
-
-    function safePlayMusic() {
-      if (audio.paused) {
-        audio.play().then(() => {
-          musicBtn.innerText = '🔊';
-        }).catch(() => {
-          // مرورگر هنوز اجازه پخش نداده
-        });
-      }
-    }
-
-    document.body.addEventListener('click', safePlayMusic, { once: true });
-
-    function toggleMusic(e) {
-      if (e) e.stopPropagation();
-      if (audio.paused) {
-        audio.play().then(() => {
-          musicBtn.innerText = '🔊';
-        }).catch(() => {
-          alert("فایل صوتی music.mp3 یافت نشد یا مرورگر مانع پخش خودکار شد.");
-        });
-      } else {
-        audio.pause();
-        musicBtn.innerText = '🔇';
-      }
-    }
-
-    /* داده‌های ۲۰ فال حافظ با رویکرد امید و انگیزه ویژه فرشتگان اوتیسم */
-    const fortunes = [
-      {
-        versePlain: "یوسف گمگشته بازآید به کنعان غم مخور / کلبه احزان شود روزی گلستان غم مخور",
-        verse: "یوسف گمگشته بازآید به کنعان غم مخور<br>کلبه احزان شود روزی گلستان غم مخور",
-        inter: "غم و دلواپسی را از جان خود دور کنید. هر قدم کوچکی که با عشق و صبوری برمی‌دارید، مانند دانه‌ای در حال ریشه دواندن است. روزهای شکوفایی، زبان گشودن و آرامش فرزند دلبندتان نزدیک است. روزگار پاداش صبر زیبای شما را خواهد داد."
-      },
-      {
-        versePlain: "رسید مژده که ایام غم نخواهد ماند / چنان نماند و چنین نیز هم نخواهد ماند",
-        verse: "رسید مژده که ایام غم نخواهد ماند<br>چنان نماند و چنین نیز هم نخواهد ماند",
-        inter: "اگر امروز روز سختی بود یا حس کردید پیشرفت کند است، بدانید که این خستگی‌ها ماندگار نیست. ذهن و توانمندی این فرشتهٔ معصوم پیوسته در حال بالندگی است. با چشم دل، پیشرفت‌های ریز اما معجزه‌آسای او را ببینید و به آینده دلگرم باشید."
-      },
-      {
-        versePlain: "سحر بلبل حکایت با صبا کرد / که عشق روی گل با ما چه‌ها کرد",
-        verse: "سحر بلبل حکایت با صبا کرد<br>که عشق روی گل با ما چه‌ها کرد",
-        inter: "تلاش‌های شبانه‌روزی و بدون چشم‌داشت شما به عنوان والد یا آموزگار، والاترین نوع عشق است. این عشق بی‌صدا معجزه می‌آفریند. قفل‌های ارتباطی یکی پس از دیگری گشوده خواهند شد؛ به این مسیر پرنور ایمان داشته باشید."
-      },
-      {
-        versePlain: "در بیابان گر به شوق کعبه خواهی زد قدم / سرزنش‌ها گر کند خار مغیلان غم مخور",
-        verse: "در بیابان گر به شوق کعبه خواهی زد قدم<br>سرزنش‌ها گر کند خار مغیلان غم مخور",
-        inter: "شاید گاهی قضاوت‌های ناآگاهانهٔ دیگران یا دشواری‌های توانبخشی دلتان را بلرزاند؛ اما مقصد شما مقدس است. هر نگاه پرمهر و هر واژهٔ نو از سوی کودک، پاداش قدم‌های استوار شماست. بی‌اعتنا به خستگی‌ها به جلو حرکت کنید."
-      },
-      {
-        versePlain: "صبر و ظفر هر دو دوستان قدیمند / بر اثر صبر نوبت ظفر آید",
-        verse: "صبر و ظفر هر دو دوستان قدیمند<br>بر اثر صبر نوبت ظفر آید",
-        inter: "کلید زرین رشد و شکوفایی کودکان طیف، هم‌نشینی صبر و امید است. مطمئن باشید هیچ تمرین، نگاه و کلام محبت‌آمیزی بی‌اثر نمی‌ماند. پیروزی و آرامش، ثمرهٔ حتمی این ایستادگی مادرانه، پدرانه و معلمانه است."
-      },
-      {
-        versePlain: "مژده ای دل که مسیحا نفسی می‌آید / که ز انفاس خوشش بوی کسی می‌آید",
-        verse: "مژده ای دل که مسیحا نفسی می‌آید<br>که ز انفاس خوشش بوی کسی می‌آید",
-        inter: "افق‌های روشن در انتظار شماست. گشایشی تازه در ارتباط کلامی، رفتاری و یادگیری فرزندتان رخ خواهد داد که خستگی تمام این ایام را از تنتان می‌زداید. امیدی تازه در دلتان جوانه خواهد زد."
-      },
-      {
-        versePlain: "همای گو مفکن سایه شرف هرگز / در آن دیار که طوطی کم از زغن باشد",
-        verse: "همای گو مفکن سایه شرف هرگز<br>در آن دیار که طوطی کم از زغن باشد",
-        inter: "کودک شما گوهری بی‌همتا با هوش و نگاهی متفاوت به جهان است. او را با معیارهای عادی نسنجید؛ استعدادهای شگفت‌انگیز و خفته‌ای در وجود پاک او هست که به زودی شما را شگفت‌زده و سربلند خواهد کرد."
-      },
-      {
-        versePlain: "گر چه منزل بس خطرناک است و مقصد بس بعید / هیچ راهی نیست کان را نیست پایان غم مخور",
-        verse: "گر چه منزل بس خطرناک است و مقصد بس بعید<br>هیچ راهی نیست کان را نیست پایان غم مخور",
-        inter: "مسیر آموزش و رشد ممکن است طولانی به نظر برسد، اما هیچ تلاش عاشقانه‌ای بی‌نتیجه نمی‌ماند. کودک شما روز‌به‌روز استوارتر و مستقل‌تر خواهد شد. دست پروردگار یار و نگهدار شماست."
-      },
-      {
-        versePlain: "دائما یکسان نباشد حال دوران غم مخور / دور گردون گر دو روزی بر مراد ما نرفت",
-        verse: "دائما یکسان نباشد حال دوران غم مخور<br>دور گردون گر دو روزی بر مراد ما نرفت",
-        inter: "بی‌قراری‌ها یا چالش‌های امروز را همیشگی ندانید؛ کودک شما در حال یادگیری درک جهان است و مغز پویا و توانمندش هر روز راه‌های تازه‌ای برای ارتباط پیدا می‌کند. فردا آرام‌تر و روشن‌تر از دیروز خواهد بود."
-      },
-      {
-        versePlain: "چو گل گر خرده‌ای داری خدا را صرف عشرت کن / که قارون را غلط‌ها داد سودای زراندوزی",
-        verse: "چو گل گر خرده‌ای داری خدا را صرف عشرت کن<br>که قارون را غلط‌ها داد سودای زراندوزی",
-        inter: "هر پیروزی کوچک را جشن بگیرید؛ یک تماس چشمی، یک لبخند معنادار، یا گفتن یک کلمهٔ تازه. همین شادمانی‌های کوچک، انرژی و بال پرواز فرزند شما برای جهش‌های بزرگ‌تر در آینده خواهند بود."
-      },
-      {
-        versePlain: "نوبهار است در آن کوش که خوشدل باشی / که بسی گل بدمد باز و تو در گل باشی",
-        verse: "نوبهار است در آن کوش که خوشدل باشی<br>که بسی گل بدمد باز و تو در گل باشی",
-        inter: "فصل رویش و تحول در راه است. روحیه‌تان را بالا نگه دارید زیرا کودک، امید و آرامش را مستقیماً از چشم‌های شما جذب می‌کند. شادابی شما بزرگ‌ترین داروی رشد فرزندتان است."
-      },
-      {
-        versePlain: "غنچه گو تنگ دل از کار فرو بسته نباش / کز دم صبح مدد یابی و انفاس سحر",
-        verse: "غنچه گو تنگ دل از کار فرو بسته نباش<br>کز دم صبح مدد یابی و انفاس سحر",
-        inter: "اگر حس می‌کنید درهای پیشرفت در نقطه‌ای متوقف شده، دلگیر نباشید. ذهن کودک در حال پردازش درونی است و به زودی با یک گام بزرگ رو به جلو، شما را سرشار از شوق خواهد کرد."
-      },
-      {
-        versePlain: "ساقی بیا که یار ز رخ پرده برگرفت / کار چراغ خلوتیان باز درگرفت",
-        verse: "ساقی بیا که یار ز رخ پرده برگرفت<br>کار چراغ خلوتیان باز درگرفت",
-        inter: "نقاب تنهایی و سکوت کودک شکسته خواهد شد. او به زودی راهی زیبا برای ابراز محبت و مهر درونی‌اش به شما پیدا می‌کند؛ محبتی خالص، زلال و آسمانی که خستگی تمام جهان را از یادتان می‌برد."
-      },
-      {
-        versePlain: "درخت دوستی بنشان که کام دل به بار آرد / نهال دشمنی برکن که رنج بی‌شمار آرد",
-        verse: "درخت دوستی بنشان که کام دل به بار آرد<br>نهال دشمنی برکن که رنج بی‌شمار آرد",
-        inter: "مهربانی و پذیرش بی‌قید و شرط شما بهترین خاک برای رشد این نهال لطیف است. پیوند عاطفی عمیقی که میان شما و او ساخته شده، بزرگ‌ترین تکیه‌گاه او در عبور از همهٔ چالش‌هاست."
-      },
-      {
-        versePlain: "امیدوار بود آدمی به خیر کسان / مرا به خیر تو امید نیست شر مرسان",
-        verse: "امیدوار بود آدمی به خیر کسان<br>مرا به خیر تو امید نیست شر مرسان",
-        inter: "نگاه جامعه و اطرافیان هر چه باشد، قهرمان واقعی زندگی این کودک شمایید. اعتماد به نفس را در دلتان تقویت کنید؛ توانایی شما در درک نیازهای فرزندتان بی‌نظیر و ستودنی است."
-      },
-      {
-        versePlain: "صبح است ساقیا قدحی پرشراب کن / دور فلک درنگ ندارد شتاب کن",
-        verse: "صبح است ساقیا قدحی پرشراب کن<br>دور فلک درنگ ندارد شتاب کن",
-        inter: "هر روز یک فرصت طلایی و تازه برای کشف یک توانایی جدید است. با انگیزه و نشاط روزتان را آغاز کنید؛ تمرین‌های پیوسته و خستگی‌ناپذیرتان به سرعت در حال تبدیل شدن به مهارت‌های ماندگار هستند."
-      },
-      {
-        versePlain: "شکر ایزد که میان من و او صلح افتاد / صوفیان رقص‌کنان ساغر شکرانه زدند",
-        verse: "شکر ایزد که میان من و او صلح افتاد<br>صوفیان رقص‌کنان ساغر شکرانه زدند",
-        inter: "آرامش و تعادل رفتاری به زودی در خانه و کلاس حکمفرما می‌شود. چالش‌های ارتباطی به درک متقابل و صمیمیت بیشتر بدل خواهند شد و روزهای پر از آرامش پیش روی شماست."
-      },
-      {
-        versePlain: "خرم آن روز کزین منزل ویران بروم / راحت جان طلبم و از پی جانان بروم",
-        verse: "خرم آن روز کزین منزل ویران بروم<br>راحت جان طلبم و از پی جانان بروم",
-        inter: "خستگی‌های مسیر را رها کنید و به افق‌های روشن چشم بدوزید. آموزش‌های امروز، زیربنای استقلال و سربلندی فردای این فرزند عزیز خواهد بود. نتیجهٔ صبوری خود را به زیبایی خواهید دید."
-      },
-      {
-        versePlain: "گفت آسان گیر بر خود کارها کز روی طبع / سخت می‌گردد جهان بر مردمان سخت‌کوش",
-        verse: "گفت آسان گیر بر خود کارها کز روی طبع<br>سخت می‌گردد جهان بر مردمان سخت‌کوش",
-        inter: "به خودتان سخت نگیرید و خودتان را سرزنش نکنید. شما فراتر از توانتان فداکاری کرده‌اید. کمی به خود استراحت و آرامش هدیه دهید؛ یک والد یا معلم آرام، معجزه‌گرترین حامی کودک است."
-      },
-      {
-        versePlain: "شاه شمشادقدان خسرو شیرین‌دهنان / که به مژگان شکند قلب همه صف‌شکنان",
-        verse: "شاه شمشادقدان خسرو شیرین‌دهنان<br>که به مژگان شکند قلب همه صف‌شکنان",
-        inter: "فرزند دلبند شما توانایی‌های شگفت و منحصر‌به‌فردی دارد که به مرور نمایان می‌شود. به او و قدرت بی‌انتهای وجودش باور داشته باشید؛ آینده از آنِ دل‌های صبور و امیدوار است."
-      }
-    ];
-
-    let currentFortune = null;
-
-    function getFortune() {
-      try {
-        safePlayMusic();
-      } catch (err) {}
-
-      const randomIndex = Math.floor(Math.random() * fortunes.length);
-      currentFortune = fortunes[randomIndex];
-      
-      document.getElementById('verseText').innerHTML = currentFortune.verse;
-      document.getElementById('interText').innerHTML = currentFortune.inter;
-      
-      const resultBox = document.getElementById('result');
-      resultBox.style.display = 'block';
-      resultBox.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    /* ارسال فقط بیت و تفسیر بدون لینک سایت */
-    function getShareText() {
-      if (!currentFortune) return "";
-      return "«فال حافظ یلدا - مدرسه یاور»\n\n" +
-             "✨ بیت حافظ:\n" + currentFortune.versePlain + "\n\n" +
-             "🌱 تعبیر و نوید فال:\n" + currentFortune.inter + "\n\n" +
-             "یلدا مبارک 🍉✨";
-    }
-
-    function shareFortune(platform) {
-      const text = getShareText();
-      if (!text) return;
-
-      if (platform === 'shad') {
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(text).then(() => {
-            alert("متن فال و تعبیر با موفقیت کپی شد! اکنون پیام‌رسان شاد باز می‌شود تا آن را در گروه یا چت مورد نظرتان جای‌گذاری (Paste) کنید.");
-            window.open("https://web.shad.ir", "_blank");
-          }).catch(() => {
-            window.open("https://web.shad.ir", "_blank");
-          });
-        } else {
-          window.open("https://web.shad.ir", "_blank");
-        }
-      } else if (platform === 'whatsapp') {
-        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
-      } else if (platform === 'eitaa') {
-        window.open(`https://eitaa.com/share/url?text=${encodeURIComponent(text)}`, '_blank');
-      } else if (platform === 'bale') {
-        window.open(`https://ble.ir/share/url?text=${encodeURIComponent(text)}`, '_blank');
-      } else if (platform === 'rubika') {
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(text).then(() => {
-            alert("متن فال کپی شد! اکنون روبیکا باز می‌شود تا آن را ارسال کنید.");
-            window.open("https://rubika.ir", "_blank");
-          }).catch(() => {
-            window.open("https://rubika.ir", "_blank");
-          });
-        } else {
-          window.open("https://rubika.ir", "_blank");
-        }
-      }
-    }
-  </script>
-</body>
-</html>
