@@ -17,12 +17,26 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(rgba(10, 5, 20, 0.82), rgba(10, 5, 20, 0.92)), url('yalda.jpg') no-repeat center center fixed;
-      background-size: cover;
+      background-color: #12091c;
       padding: 15px;
       color: #ffffff;
       overflow-x: hidden;
       position: relative;
+    }
+
+    /* رفع باگ پس‌زمینه یلدا در موبایل */
+    #bg-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-image: linear-gradient(rgba(15, 6, 25, 0.55), rgba(15, 6, 25, 0.7)), url('yalda.jpg');
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      z-index: 0;
+      pointer-events: none;
     }
 
     /* ستاره‌های چشمک‌زن اسامی دانش‌آموزان */
@@ -33,7 +47,7 @@
       font-weight: bold;
       text-shadow: 0 0 8px #f4d98a, 0 0 16px rgba(244, 217, 138, 0.8);
       pointer-events: none;
-      z-index: 1;
+      z-index: 2;
       animation: floatTwinkle 3.5s infinite ease-in-out;
       user-select: none;
       white-space: nowrap;
@@ -55,7 +69,7 @@
     .card {
       position: relative;
       z-index: 10;
-      background: rgba(30, 15, 45, 0.94);
+      background: rgba(28, 12, 40, 0.92);
       border: 2px solid rgba(244, 217, 138, 0.55);
       border-radius: 22px;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
@@ -64,6 +78,7 @@
       padding: 26px 20px;
       text-align: center;
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       margin: 15px auto;
       animation: fadeIn 0.4s ease-in-out;
     }
@@ -274,6 +289,9 @@
   </style>
 </head>
 <body>
+
+  <!-- لایه تصویر پس‌زمینه یلدا برای موبایل و کامپیوتر -->
+  <div id="bg-layer"></div>
 
   <!-- کنترل موسیقی پس‌زمینه -->
   <button class="music-btn" id="musicBtn" onclick="toggleMusic(event)" title="پخش / توقف موزیک">🎵</button>
@@ -508,21 +526,17 @@
       currentStudent = val;
       tryPlayMusic();
 
-      // انتخاب تصادفی فال
       var rand = Math.floor(Math.random() * fortunes.length);
       currentFortune = fortunes[rand];
 
-      // مقداردهی در کادر دوم
       document.getElementById('displayStudentName').innerText = "فال حافظ برای " + currentStudent + " عزیز 🌸";
       document.getElementById('verseDisplay').innerHTML = currentFortune.verseHtml;
       document.getElementById('interDisplay').innerText = currentFortune.inter;
 
-      // ریست دکمه کپی
       var copyBtn = document.getElementById('copyBtn');
       copyBtn.innerText = "📋 کپی کردن متن فال و تعبیر";
       copyBtn.style.background = "linear-gradient(135deg, #10b981, #059669)";
 
-      // سوییچ کادر ۱ به کادر ۲
       document.getElementById('cardStep1').style.display = 'none';
       document.getElementById('cardStep2').style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -536,7 +550,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // فشردن اینتر در اینپوت نام
     document.getElementById('studentNameInput').addEventListener('keypress', function(e) {
       if (e.key === 'Enter') {
         openFortune();
