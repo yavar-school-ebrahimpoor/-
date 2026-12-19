@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>مدرسه یاور - فال حافظ یلدا ۱۴۰۵</title>
   <style>
     * {
@@ -16,15 +16,15 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(rgba(10, 5, 20, 0.78), rgba(10, 5, 20, 0.88)), url('yalda.jpg') no-repeat center center fixed;
+      background: linear-gradient(rgba(10, 5, 20, 0.8), rgba(10, 5, 20, 0.9)), url('yalda.jpg') no-repeat center center fixed;
       background-size: cover;
-      padding: 20px;
+      padding: 15px;
       color: #fff;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* لایه ستاره‌های درخشان اسامی بچه‌ها در دو طرف */
+    /* لایه ستاره‌ها */
     #stars-container {
       position: fixed;
       top: 0;
@@ -38,120 +38,123 @@
     .star-name {
       position: absolute;
       color: #fff7d6;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: bold;
-      text-shadow: 0 0 10px rgba(255, 235, 150, 0.95), 0 0 20px rgba(244, 217, 138, 0.8);
+      text-shadow: 0 0 10px rgba(255, 235, 150, 0.9), 0 0 20px rgba(244, 217, 138, 0.8);
       opacity: 0.2;
-      animation: twinkleAndFloat 4.8s infinite ease-in-out;
+      animation: twinkleAndFloat 4.5s infinite ease-in-out;
       user-select: none;
       white-space: nowrap;
     }
     @keyframes twinkleAndFloat {
       0%, 100% {
         opacity: 0.15;
-        transform: scale(0.9) translateY(0);
+        transform: scale(0.85) translateY(0);
         text-shadow: 0 0 4px rgba(255, 235, 150, 0.4);
       }
       50% {
         opacity: 1;
-        transform: scale(1.15) translateY(-6px);
-        text-shadow: 0 0 16px rgba(255, 240, 180, 1), 0 0 26px rgba(244, 217, 138, 0.95);
+        transform: scale(1.1) translateY(-5px);
+        text-shadow: 0 0 16px rgba(255, 240, 180, 1), 0 0 24px rgba(244, 217, 138, 0.9);
       }
     }
 
-    /* کارت اصلی فال */
+    /* کارت اصلی - سازگار با موبایل و دسکتاپ */
     .card {
       position: relative;
       z-index: 10;
-      background: rgba(30, 15, 45, 0.92);
+      background: rgba(30, 15, 45, 0.93);
       border: 2px solid rgba(244, 217, 138, 0.45);
-      border-radius: 24px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
-      max-width: 620px;
+      border-radius: 22px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+      max-width: 580px;
       width: 100%;
-      padding: 35px 25px;
+      padding: 30px 20px;
       text-align: center;
       backdrop-filter: blur(8px);
+      margin: auto;
     }
     .profile-img {
-      width: 120px;
-      height: 120px;
+      width: 110px;
+      height: 110px;
       border-radius: 50%;
-      border: 4px solid #f4d98a;
-      box-shadow: 0 0 20px rgba(244, 217, 138, 0.6);
+      border: 3.5px solid #f4d98a;
+      box-shadow: 0 0 18px rgba(244, 217, 138, 0.6);
       object-fit: cover;
-      margin-bottom: 18px;
+      margin-bottom: 15px;
     }
     h1 {
-      font-size: 23px;
+      font-size: 21px;
       color: #f4d98a;
       margin-bottom: 8px;
+      line-height: 1.4;
     }
     .invitation {
-      font-size: 16px;
+      font-size: 15px;
       color: #fce8a6;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-weight: 500;
+      line-height: 1.5;
     }
     .subtitle {
-      font-size: 14px;
+      font-size: 13.5px;
       color: #e0d0f5;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .btn {
       background: linear-gradient(135deg, #e5a93b, #c27d19);
       color: #201005;
       border: none;
-      padding: 13px 34px;
-      font-size: 17px;
+      padding: 12px 32px;
+      font-size: 16px;
       font-weight: bold;
       border-radius: 50px;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(229, 169, 59, 0.45);
+      box-shadow: 0 5px 16px rgba(229, 169, 59, 0.45);
       transition: all 0.3s ease;
     }
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(229, 169, 59, 0.65);
+    .btn:active {
+      transform: scale(0.97);
     }
+
     #result {
       display: none;
-      margin-top: 25px;
-      padding-top: 20px;
+      margin-top: 22px;
+      padding-top: 18px;
       border-top: 1px dashed rgba(244, 217, 138, 0.4);
       animation: fadeIn 0.8s ease-in-out;
     }
     .verse {
-      font-size: 18px;
-      line-height: 2;
+      font-size: 17px;
+      line-height: 2.1;
       color: #ffffff;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       font-weight: bold;
       text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
     }
     .interpretation-box {
       background: rgba(255, 255, 255, 0.08);
       border-right: 4px solid #f4d98a;
-      padding: 16px 20px;
+      padding: 14px 16px;
       border-radius: 12px;
       text-align: right;
     }
     .interpretation-title {
       color: #f4d98a;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: bold;
       margin-bottom: 6px;
     }
     .interpretation-text {
       color: #f0edf5;
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.9;
     }
 
-    /* بخش اشتراک‌گذاری در پیام‌رسان‌ها */
+    /* بخش اشتراک‌گذاری */
     .share-section {
-      margin-top: 25px;
-      padding-top: 18px;
+      margin-top: 22px;
+      padding-top: 16px;
       border-top: 1px solid rgba(244, 217, 138, 0.2);
     }
     .share-title {
@@ -162,69 +165,99 @@
     .share-buttons {
       display: flex;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
     .share-btn {
       text-decoration: none;
       color: #fff;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: bold;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 20px;
       transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
       cursor: pointer;
     }
-    .share-btn:hover {
-      transform: scale(1.05);
-      opacity: 0.9;
+    .share-btn:active {
+      transform: scale(0.95);
     }
-    /* رنگ دکمه شاد: فیروزه‌ای اختصاصی شاد */
-    .btn-shad { background: linear-gradient(135deg, #00b4d8, #0077b6); box-shadow: 0 0 10px rgba(0,180,216,0.5); }
+    .btn-shad { background: linear-gradient(135deg, #00b4d8, #0077b6); box-shadow: 0 0 10px rgba(0,180,216,0.4); }
     .btn-eitaa { background-color: #e56717; }
     .btn-bale { background-color: #249e6b; }
     .btn-rubika { background-color: #7b2cbf; }
     .btn-whatsapp { background-color: #25d366; }
 
-    /* دکمه موزیک */
+    /* امضای شما */
+    .creator-tag {
+      margin-top: 20px;
+      font-size: 11.5px;
+      color: #bfa6d9;
+      opacity: 0.85;
+      letter-spacing: 0.3px;
+    }
+
+    /* دکمه شناور کنترل موزیک */
     .music-toggle {
       position: fixed;
-      top: 18px;
-      left: 18px;
+      top: 15px;
+      left: 15px;
       z-index: 100;
       background: rgba(30, 15, 45, 0.85);
       border: 1px solid #f4d98a;
       color: #f4d98a;
       border-radius: 50%;
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-      font-size: 18px;
-      transition: all 0.3s;
-    }
-    .music-toggle:hover {
-      transform: scale(1.1);
+      font-size: 17px;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* بهینه‌سازی اختصاصی گوشی‌های همراه */
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 10px;
+      }
+      .card {
+        padding: 24px 14px;
+        border-radius: 18px;
+      }
+      h1 {
+        font-size: 18px;
+      }
+      .profile-img {
+        width: 95px;
+        height: 95px;
+      }
+      .verse {
+        font-size: 15.5px;
+        line-height: 2;
+      }
+      .interpretation-text {
+        font-size: 13.5px;
+      }
+      .star-name {
+        font-size: 11px;
+      }
     }
   </style>
 </head>
-<body onclick="tryAutoPlayMusic()">
+<body onclick="playMusicOnce()">
 
   <button class="music-toggle" id="musicBtn" onclick="toggleMusic(event)" title="پخش / توقف موسیقی">🎵</button>
   <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
 
-  <!-- ستاره‌های درخشان اسامی بچه‌ها -->
+  <!-- ستاره‌های اسامی بچه‌ها در دو طرف -->
   <div id="stars-container"></div>
 
   <div class="card">
@@ -243,21 +276,24 @@
       </div>
     </div>
 
-    <!-- دکمه‌های اشتراک‌گذاری با اولویت شاد (گروه والدین) -->
+    <!-- دکمه‌های اشتراک‌گذاری -->
     <div class="share-section">
       <div class="share-title">ارسال این حال خوب و فال یلدایی برای دیگران:</div>
       <div class="share-buttons">
-        <a id="shareShad" onclick="shareToShad(event)" class="share-btn btn-shad">گروه والدین (شاد) 🌟</a>
+        <a id="shareShad" onclick="shareToShad(event)" class="share-btn btn-shad">اشتراک در برنامه شاد 🌟</a>
         <a id="shareEitaa" target="_blank" class="share-btn btn-eitaa">ایتا</a>
         <a id="shareBale" target="_blank" class="share-btn btn-bale">بله</a>
         <a id="shareRubika" target="_blank" class="share-btn btn-rubika">روبیکا</a>
         <a id="shareWhatsapp" target="_blank" class="share-btn btn-whatsapp">واتساپ</a>
       </div>
     </div>
+
+    <!-- امضای سازنده -->
+    <div class="creator-tag">ساخته شده با عشق توسط ندا نوروزی</div>
   </div>
 
   <script>
-    /* ۳۴ فرشتهٔ مدرسه یاور */
+    /* ۳۴ دانش‌آموز مدرسه یاور */
     const childrenNames = [
       "آراد ✨", "ماجد ✨", "پوریا ✨", "مهراد ✨", "ماهان ✨", 
       "سامیار ✨", "رادین ✨", "کیانوش ✨", "امیررضا ✨", "امیرحسین ✨", 
@@ -268,12 +304,11 @@
       "میلاد ✨", "عباس ✨", "الیاس ✨", "مبین ✨"
     ];
 
-    /* پخش دقیق اسامی فقط در دو طرف راست و چپ کادر */
+    /* توزیع هوشمند اسامی در دو ستون چپ و راست */
     const starsContainer = document.getElementById('stars-container');
     function createNameStars() {
       starsContainer.innerHTML = '';
-      
-      const isMobile = window.innerWidth < 900;
+      const isMobile = window.innerWidth < 768;
 
       childrenNames.forEach((name, index) => {
         const star = document.createElement('div');
@@ -282,25 +317,24 @@
         
         let leftPercent;
         if (!isMobile) {
-          // در کامپیوتر: نیمی در حاشیه سمت راست (۷۲٪ تا ۹۵٪) و نیمی در حاشیه چپ (۲٪ تا ۲۴٪)
+          // در کامپیوتر و تبلت
           if (index % 2 === 0) {
-            leftPercent = 72 + Math.random() * 22; // ستون سمت راست
+            leftPercent = 74 + Math.random() * 20; // سمت راست
           } else {
-            leftPercent = 2 + Math.random() * 21;  // ستون سمت چپ
+            leftPercent = 2 + Math.random() * 19;  // سمت چپ
           }
         } else {
-          // در موبایل: در حاشیه‌های باریک چپ و راست یا بخش بالا/پایین
+          // در موبایل در حاشیه کناری
           if (index % 2 === 0) {
-            leftPercent = 75 + Math.random() * 18;
+            leftPercent = 78 + Math.random() * 16;
           } else {
-            leftPercent = 2 + Math.random() * 18;
+            leftPercent = 2 + Math.random() * 16;
           }
         }
 
-        // توزیع متناسب در ارتفاع صفحه از بالا تا پایین
-        const topPercent = 4 + (index / childrenNames.length) * 88 + (Math.random() * 4 - 2);
-        const delay = Math.random() * 5;
-        const duration = 3.5 + Math.random() * 3;
+        const topPercent = 3 + (index / childrenNames.length) * 90;
+        const delay = Math.random() * 4.5;
+        const duration = 3.2 + Math.random() * 3;
 
         star.style.top = topPercent + 'vh';
         star.style.left = leftPercent + 'vw';
@@ -313,34 +347,49 @@
     createNameStars();
     window.addEventListener('resize', createNameStars);
 
-    /* کنترل موزیک ملایم پس‌زمینه */
+    /* مدیریت پخش موزیک */
     const audio = document.getElementById('bgMusic');
     const musicBtn = document.getElementById('musicBtn');
-    audio.volume = 0.20;
-    let hasStartedMusic = false;
+    audio.volume = 0.25;
+    let isPlaying = false;
 
-    function tryAutoPlayMusic() {
-      if (!hasStartedMusic) {
+    function playMusicOnce() {
+      if (!isPlaying) {
         audio.play().then(() => {
-          hasStartedMusic = true;
+          isPlaying = true;
           musicBtn.innerText = '🔊';
-        }).catch(() => {});
+        }).catch(err => {
+          console.log("Audio autoplay prevented by browser:", err);
+        });
       }
     }
+
+    // تلاش برای پخش آنی در بدو بارگذاری
+    window.addEventListener('load', () => {
+      audio.play().then(() => {
+        isPlaying = true;
+        musicBtn.innerText = '🔊';
+      }).catch(() => {
+        // اگر مرورگر جلوگیری کرد، با اولین لمس پخش می‌شود
+      });
+    });
 
     function toggleMusic(e) {
       e.stopPropagation();
       if (audio.paused) {
-        audio.play();
-        musicBtn.innerText = '🔊';
-        hasStartedMusic = true;
+        audio.play().then(() => {
+          musicBtn.innerText = '🔊';
+          isPlaying = true;
+        }).catch(err => {
+          alert("فایل صوتی یافت نشد. لطفاً مطمئن شوید فایل music.mp3 در گیت‌هاب کنار index.html قرار دارد.");
+        });
       } else {
         audio.pause();
         musicBtn.innerText = '🔇';
       }
     }
 
-    /* داده‌های ۲۰ فال تخصصی اوتیسم */
+    /* داده‌های ۲۰ فال */
     const fortunes = [
       {
         verse: "یوسف گمگشته بازآید به کنعان غم مخور<br>کلبه احزان شود روزی گلستان غم مخور",
@@ -425,7 +474,7 @@
     ];
 
     function getFortune() {
-      tryAutoPlayMusic();
+      playMusicOnce();
       const randomIndex = Math.floor(Math.random() * fortunes.length);
       const selected = fortunes[randomIndex];
       
@@ -437,15 +486,15 @@
       resultBox.scrollIntoView({ behavior: 'smooth' });
     }
 
-    /* لینک‌ها و عملکرد اشتراک‌گذاری */
+    /* اشتراک‌گذاری در پیام‌رسان‌ها */
     const pageUrl = window.location.href;
     const shareMessage = "معصومه ابراهیم پور شما را به گرفتن فال حافظ یلدایی ویژه مدرسه یاور دعوت می‌کند:\n" + pageUrl;
 
     function shareToShad(e) {
       e.preventDefault();
-      // کپی پیام و لینک به کلیپ‌بورد برای پیست آسان در شاد
+      // کپی پیام در کلیپ‌بورد و باز کردن شاد
       navigator.clipboard.writeText(shareMessage).then(() => {
-        alert("متن و لینک فال با موفقیت کپی شد! اکنون می‌توانید آن را در گروه شاد ارسال فرمایید.");
+        alert("متن و لینک فال کپی شد! اکنون برنامه شاد باز می‌شود تا در گروه یا چت مورد نظرتان ارسال کنید.");
         window.open("https://web.shad.ir", "_blank");
       }).catch(() => {
         window.open("https://web.shad.ir", "_blank");
